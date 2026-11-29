@@ -108,13 +108,15 @@ $$T(N) \in \Theta(N^2)$$
 
 조건을 만족하는 연속된 구간을 찾아야 하는 경우에 주로 사용되는 방식이다.
 
-```text
-        L           R
-        ↓           ↓
-[ 1 ][ 2 ][ 3 ][ 4 ][ 5 ][ 6 ]
-
-        →           →
-```
+<figure style="margin: 0; text-align: center;">
+  <img src="{{ '/assets/archive/sorting-two-pointer-jungol-2306/two-pointer-same-direction.png' | relative_url }}"
+       alt="같은 방향으로 이동하는 투 포인터 설명 도식"
+       width="2172" height="724"
+       style="display: block; margin: 0 auto;">
+  <figcaption style="margin-top: 0; font-size: 0.85em;">
+    [그림 2] 같은 방향으로 이동하는 투 포인터 설명 도식
+  </figcaption>
+</figure>
 
 두 포인터가 같은 방향으로 이동하면서 탐색하고자 하는 구간의 범위를 조절한다.
 
@@ -130,7 +132,7 @@ $$T(N) \in \Theta(N^2)$$
        width="2172" height="724"
        style="display: block; margin: 0 auto;">
   <figcaption style="margin-top: 0; font-size: 0.85em;">
-    [그림 2] 정렬 배열의 투 포인터 알고리즘 설명 도식
+    [그림 3] 정렬 배열의 투 포인터 알고리즘 설명 도식
   </figcaption>
 </figure>
 
@@ -239,7 +241,7 @@ print(a, b)
        width="2172" height="724"
        style="display: block; margin: 0 auto;">
   <figcaption style="margin-top: 0; font-size: 0.85em;">
-    [그림 3] 합이 양수일 때 투 포인터 이동 원리 설명 도식
+    [그림 4] 합이 양수일 때 투 포인터 이동 원리 설명 도식
   </figcaption>
 </figure>
 
@@ -273,7 +275,7 @@ $$A_k + A_j > A_i + A_j > 0 \quad (\text{예: } A_{i+1} + A_j > A_i + A_j > 0)$$
        width="1718" height="710"
        style="display: block; margin: 0 auto;">
   <figcaption style="margin-top: 0; font-size: 0.85em;">
-    [그림 4] 70점 — 시간 초과 결과
+    [그림 5] 70점 — 시간 초과 결과
   </figcaption>
 </figure>
 
@@ -344,7 +346,7 @@ print(a, b)
        width="1717" height="604"
        style="display: block; margin: 0 auto;">
   <figcaption style="margin-top: 0; font-size: 0.85em;">
-    [그림 5] 100점 — 정답 결과
+    [그림 6] 100점 — 정답 결과
   </figcaption>
 </figure>
 
