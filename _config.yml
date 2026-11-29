@@ -10,8 +10,8 @@ highlighter: rouge
 permalink: /writing/:title/
 future: false
 exclude:
+  - AGENTS.md
   - README.md
-  - OPTIMIZATION.md
   - Gemfile
   - Gemfile.lock
   - _templates
