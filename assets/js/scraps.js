@@ -31,6 +31,33 @@
     return widgetsPromise;
   }
 
+  function enablePreviewToggle(embed, tweet) {
+    const button = embed.parentElement.querySelector('.scrap-toggle');
+    const limit = parseFloat(getComputedStyle(embed).getPropertyValue('--scrap-preview-height'));
+    let expanded = false;
+    function update() {
+      const canCollapse = tweet.getBoundingClientRect().height > limit;
+      const collapsed = canCollapse && !expanded;
+      embed.classList.toggle('is-collapsed', collapsed);
+      // Hidden iframe controls must not receive keyboard focus while clipped.
+      embed.inert = collapsed;
+      button.hidden = !canCollapse;
+      button.setAttribute('aria-expanded', String(!collapsed));
+      button.textContent = collapsed ? '원문 펼치기' : '원문 접기';
+    }
+    button.addEventListener('click', () => {
+      expanded = !expanded;
+      update();
+      if (!expanded) button.scrollIntoView({ block: 'nearest' });
+    });
+    update();
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(update).observe(tweet);
+    } else {
+      window.addEventListener('resize', update);
+    }
+  }
+
   async function render(embed) {
     const status = embed.parentElement.querySelector('.scrap-preview-status');
     // Keep IDs as strings: X post IDs exceed JavaScript's safe integer range.
@@ -47,6 +74,7 @@
         dnt: true
       });
       status.hidden = Boolean(tweet);
+      if (tweet) enablePreviewToggle(embed, tweet);
     } catch (_) {
       status.hidden = false;
     } finally {

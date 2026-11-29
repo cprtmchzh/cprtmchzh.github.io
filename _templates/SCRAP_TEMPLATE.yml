@@ -3,7 +3,7 @@
 - date: "YYYY-MM-DD"
   title: "자료 제목"
   url: "https://x.com/ACCOUNT/status/POST_ID"
-  summary: "핵심 내용을 한두 문장으로 요약합니다."
+  summary: "출처로 확인한 사건의 배경, 공격 방식, 영향 범위와 대응을 요약합니다."
   note: "왜 저장했는지, 무엇을 확인해 볼지 적습니다."
   tags: ["Web Security"]
   source_url: ""

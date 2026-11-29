@@ -3,7 +3,7 @@
 # tweet_views는 views_checked_at에 X에서 확인한 조회수이며 이후 달라질 수 있다.
 - date: "2026-11-10"
   title: "실제 공격에 악용된 Chrome 제로데이 보안 업데이트"
-  summary: "Google이 실제 악용을 확인한 Chrome XML 구성요소의 메모리 해제 후 사용 취약점(CVE-2026-125350)을 수정하는 보안 업데이트를 배포했다."
+  summary: "Google이 실제 악용을 확인한 Chrome XML 구성요소의 메모리 해제 후 사용 취약점(CVE-2026-125350)을 수정했다. 조작된 HTML 페이지를 처리할 때 브라우저 샌드박스 안에서 임의 코드가 실행될 수 있으며, Chrome 157.0.8103.50 이전 버전이 영향을 받는다. CISA도 이를 실제 악용된 취약점 목록에 추가했으므로, Windows·macOS·Linux에서 사용 중인 Chrome에 보안 업데이트가 적용됐는지 확인해야 한다."
   tags: ["브라우저 보안", "제로데이"]
   url: "https://x.com/The_Cyber_News/status/2120041515011719371"
   source_url: "https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_018223192.html"
@@ -15,7 +15,7 @@
 
 - date: "2026-11-11"
   title: "Fortinet2Shell: 웹페이지 방문으로 이어질 수 있는 FortiClient 코드 실행"
-  summary: "FortiClient의 로컬 API가 요청 출처를 충분히 검증하지 않아, 사용자가 악성 콘텐츠와 상호작용하면 원격 공격자가 코드를 실행할 수 있는 취약점(CVE-2026-121529)이 공개됐다."
+  summary: "FortiClient의 로컬 API가 요청 출처를 충분히 검증하지 않아 인증되지 않은 공격자의 코드·명령 실행으로 이어질 수 있는 취약점(CVE-2026-121529)이 공개됐다. 악용에는 사용자의 상호작용이 필요하며, 영향 범위는 일부 유료 Windows·macOS 에이전트와 Windows PAM 제품이다. Fortinet은 EMS와 무료 VPN 에이전트는 영향 대상에서 제외된다고 안내했으며, 유료 에이전트와 Standalone 제품은 구분해 패치 제공 여부를 확인하도록 했다."
   tags: ["취약점", "엔드포인트 보안"]
   url: "https://x.com/The_Cyber_News/status/2120448307218563315"
   source_url: "https://community.fortinet.com/fortigate-3/cve-2026-121529-impact-on-forticlient-forticlient-standalone-ems-and-free-vpn-231225"
@@ -27,7 +27,7 @@
 
 - date: "2026-11-12"
   title: "CISA, Outlook 취약점의 실제 악용 확인"
-  summary: "CISA가 사용자 상호작용이 필요한 Outlook 스푸핑 취약점(CVE-2026-124194)을 실제 악용된 취약점 목록에 추가하면서 관련 보안 업데이트 적용의 중요성이 커졌다."
+  summary: "CISA가 Outlook 스푸핑 취약점(CVE-2026-124194)을 실제 악용된 취약점 목록에 추가했다. Microsoft의 공식 CVE 설명에 따르면 위험한 동작에 대한 사용자 인터페이스의 경고가 불충분해, 인증되지 않은 공격자가 네트워크를 통한 스푸핑을 수행할 수 있으며 사용자 상호작용이 필요하다. Microsoft 365 Apps for Enterprise와 Office LTSC 2021·2024가 영향 대상에 포함돼, 사용 중인 제품에 맞는 보안 업데이트 적용이 필요하다."
   tags: ["이메일 보안", "취약점"]
   url: "https://x.com/The_Cyber_News/status/2120885417524216117"
   source_url: "https://nvd.nist.gov/vuln/detail/cve-2026-124194"
@@ -39,7 +39,7 @@
 
 - date: "2026-11-13"
   title: "탈취된 GitHub 계정으로 퍼진 CI 비밀정보 탈취 공격"
-  summary: "Aikido는 공격자가 탈취한 GitHub 계정으로 수만 개 저장소를 노리고, GitHub Actions에 악성 워크플로를 심어 CI 비밀값과 클라우드 자격증명을 훔치는 공격을 분석했다."
+  summary: "Aikido는 탈취한 GitHub 계정과 토큰으로 수만 개 저장소에 접근해 CI 비밀값과 클라우드 자격증명을 훔치는 wfx-loot 공격을 분석했다. 공격자는 문서 수정처럼 보이는 PR로 쓰기 권한을 확인한 뒤 GitHub Actions 워크플로 등을 변조하고, 실행 후 변경을 되돌리거나 실행 로그를 삭제해 흔적을 줄였다. 보고서는 실제 악성 작업이 실행된 저장소에서는 워크플로가 접근할 수 있었던 비밀값과 클라우드 권한이 노출됐을 가능성을 전제로 조사해야 한다고 설명한다."
   tags: ["공급망 보안", "GitHub Actions"]
   url: "https://x.com/IntCyberDigest/status/2120951007878238368"
   source_url: "https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories"
@@ -51,7 +51,7 @@
 
 - date: "2026-11-14"
   title: "금융보안원 해킹, 허위 권한 계정으로 상호금융 자료 유출"
-  summary: "금융보안원 시스템에 금융감독원 권한을 가진 허위 계정이 생성돼 상호금융기관 48곳의 자료가 유출됐으며, 개인정보 가림 처리와 접근권한 관리의 허점이 드러났다는 보도가 나왔다."
+  summary: "헤럴드경제는 금융보안원의 정보보호 상시평가 지원시스템이 침해돼 상호금융기관 48곳의 파일 130여 개가 유출된 것으로 추정된다고 보도했다. 공격자는 금융감독원 권한을 가진 허위 계정으로 제출 자료를 내려받았으며, 일부 금융회사가 개인정보를 가리지 않고 제출한 사실도 확인됐다. 유출 자료에는 개인정보와 시스템 이용자 정보가 포함됐고, 보도 시점에는 허위 계정의 생성 경위와 공격 주체에 대한 조사가 진행 중이었다."
   tags: ["국내 보안", "정보 유출"]
   url: "https://x.com/IntCyberDigest/status/2121313395412722116"
   source_url: "https://biz.heraldcorp.com/article/10934814"
@@ -63,7 +63,7 @@
 
 - date: "2026-11-15"
   title: "Cursor 침해 경위 공개: 외부 AI 업체의 키 노출에서 확장 변조까지"
-  summary: "Cursor는 Fireworks AI의 키 노출로 과거 에이전트 실행 기록과 일부 자격증명이 유출되고, 이를 발판으로 Cursor의 확장 캐시에 악성 Claude Code 확장이 배포된 경위를 공개했다."
+  summary: "Cursor는 외부 AI 업체 Fireworks에서 노출된 접근 키가 과거 에이전트 실행 기록 유출과 후속 침입으로 이어졌다고 밝혔다. Privacy Mode를 사용하지 않은 일부 과거 기록에 남아 있던 자격증명으로 내부 SaaS 도구에 접근한 공격자는, 이를 발판으로 Cursor의 확장 배포 캐시에 변조된 Claude Code 확장을 올렸다. Cursor는 Open VSX 원본에는 악성 확장이 없었다고 설명했으며, 영향받은 사용자에게 자격증명 교체와 별도 복구 절차를 안내했다."
   tags: ["AI 보안", "공급망 보안"]
   url: "https://x.com/IntCyberDigest/status/2121940024728113370"
   source_url: "https://cursor.com/blog/security-incident-update"
@@ -75,7 +75,7 @@
 
 - date: "2026-11-16"
   title: "GPU 사용률을 숨기는 Linux 채굴 악성코드 SANSAR"
-  summary: "Elastic은 NVIDIA 모니터링 라이브러리의 GPU 사용률을 조작하고 커널 루트킷으로 프로세스를 숨기며 Linux 서버에서 암호화폐를 채굴하는 SANSAR 공격 도구군을 분석했다."
+  summary: "Elastic은 인터넷에 노출된 Ray 작업 에이전트를 통해 침입한 Linux GPU 서버에서 SANSAR 채굴 도구군을 발견했다. 공격자는 NVIDIA 모니터링 라이브러리를 바꿔 GPU 사용률을 0%로 보이게 하고, 커널 루트킷으로 채굴 프로세스·파일·일부 네트워크 정보를 숨겼다. SANSAR는 Tor로 명령을 받아 CPU·GPU 채굴기를 관리했으며, 별도 백도어까지 설치돼 단순한 자원 도용 외에 지속적인 원격 접근 위험도 확인됐다."
   tags: ["악성코드", "Linux"]
   url: "https://x.com/TheHackersNews/status/2122263542368006193"
   source_url: "https://www.elastic.co/security-labs/threat-command/sansar-linux-cryptomining-malware"
@@ -87,7 +87,7 @@
 
 - date: "2026-11-17"
   title: "Optimizely 스크립트를 통한 대규모 웹 공급망 공격"
-  summary: "Report URI는 178개 조직의 Optimizely 스크립트에서 결제정보·쿠키 탈취와 암호화폐 주소 바꿔치기를 수행하는 악성 코드가 배포된 사실을 확인했다."
+  summary: "Report URI는 Optimizely Web을 사용하는 178개 조직의 방문자에게 악성 JavaScript가 전달된 공급망 공격을 분석했다. 공격 코드는 고객 프로젝트의 사용자 정의 JavaScript 영역에 삽입돼 정상 Optimizely 도메인에서 배포됐으며, 결제정보·쿠키 탈취와 암호화폐 지갑 주소 바꿔치기 등을 수행했다. 보고서는 이를 CDN 캐시 오염과 구분했고, 여러 고객 프로젝트의 쓰기 권한을 어떻게 확보했는지는 당시 확인되지 않았다고 밝혔다."
   tags: ["공급망 보안", "웹 보안"]
   url: "https://x.com/IntCyberDigest/status/2122461970171322583"
   source_url: "https://blog.report-uri.com/worlds-largest-brands-infected-with-malware-via-optimizely/"
@@ -99,7 +99,7 @@
 
 - date: "2026-11-18"
   title: "Java4Shell: CISA가 즉시 패치를 권고한 Java 취약점"
-  summary: "CISA는 특정 AVX-512 환경의 Java Base64 디코딩에서 원격 코드 실행으로 이어질 수 있는 Java4Shell(CVE-2026-114938)에 대해 즉각적인 패치 적용을 권고했다."
+  summary: "CISA는 Java4Shell(CVE-2026-114938)로 알려진 Java Base64 디코더의 메모리 손상 취약점에 대해 신속한 패치를 권고했다. x86-64 HotSpot JVM에서 조작된 Base64 입력이 JVM 충돌이나 인증 없는 원격 코드 실행으로 이어질 수 있다는 내용이다. CISA는 별도 설치된 Java뿐 아니라 서드파티 프로그램·컨테이너·장비에 포함된 런타임까지 조사하고, 인터넷에 노출된 시스템부터 Java 및 해당 제품의 보안 업데이트를 적용하도록 안내했다."
   tags: ["Java", "취약점"]
   url: "https://x.com/TheHackersNews/status/2122986001085894991"
   source_url: "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4332a87"
@@ -111,7 +111,7 @@
 
 - date: "2026-11-19"
   title: "FortiGate VPN 자격증명 500여 건과 실제 침입 기록 발견"
-  summary: "Cyderes는 공격자 tcherber와 연관된 FortiGate VPN 자격증명 500건 이상의 목록과 여러 피해 조직의 VPN 접속 기록을 발견하고, 기업망 접근권한 거래와 악성코드 운영 활동을 분석했다."
+  summary: "Cyderes는 공격자 tcherber와 연관된 FortiGate VPN 자격증명 500건 이상의 목록과, 여러 피해 환경에 실제로 VPN 터널을 연결한 기록을 발견했다. 조사에서는 내부망 탐색과 계정 검증을 지원하는 Go 도구, 정보 탈취 악성코드, 숨겨진 원격 데스크톱 기능과 봇 관리 패널도 확인됐다. 연구진은 지하 포럼의 판매 글과 인프라 연결 관계를 근거로, 기업망 접근권한 거래와 맞춤형 악성코드 제공을 함께 운영하는 활동으로 분석했다."
   tags: ["침해사고", "VPN 보안"]
   url: "https://x.com/IntCyberDigest/status/2123212159081414682"
   source_url: "https://www.cyderes.com/howler-cell/exposing-tcherber"
@@ -123,7 +123,7 @@
 
 - date: "2026-11-20"
   title: "VMware vCenter 인증 우회 취약점 패치"
-  summary: "Broadcom은 vCenter에 네트워크로 접근할 수 있는 공격자가 VMware Directory Service의 인증을 우회할 수 있는 취약점(CVE-2026-123890)을 수정했다."
+  summary: "Broadcom은 VMware Directory Service의 인증을 우회해 vCenter에 무단 접근할 수 있는 취약점(CVE-2026-123890)을 수정했다. 공격 조건은 vCenter에 대한 네트워크 접근이며, 공급사는 심각도를 Critical, CVSS 3.1 점수를 9.8로 평가했다. 공지에는 vCenter와 이를 포함한 Cloud Foundation 등의 영향 버전별 패치가 제시돼 있으며, 별도 우회 조치는 없어 사용 중인 제품과 버전에 맞는 수정 릴리스를 적용해야 한다."
   tags: ["가상화", "인증 우회"]
   url: "https://x.com/The_Cyber_News/status/2123524464985964963"
   source_url: "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/securityadvisories/0/39495"
@@ -135,7 +135,7 @@
 
 - date: "2026-11-21"
   title: "AI 에이전트가 발견하고 악용한 MONAI Label 제로데이"
-  summary: "AWS는 공격자가 사용한 Cairn AI 에이전트가 의료영상 도구 MONAI Label의 경로 탐색 취약점을 찾아 임의 파일 쓰기를 수행하고, 이후 대학 서버의 root 권한을 얻은 사례를 공개했다."
+  summary: "AWS는 공격자가 운용한 Cairn AI 에이전트가 의료영상 도구 MONAI Label의 미공개 경로 탐색 취약점을 찾아 악용한 사례를 공개했다. 에이전트는 업로드 API를 조사한 뒤 약 11분 만에 임의 파일 쓰기에 도달했고, 후속 작업에서 Python 시작 시 실행되는 파일을 변조해 root 권한의 원격 셸을 확보했다. AWS는 분석 당시 공개 패치나 보안 공지가 없었다고 설명했으며, 유지관리자에게 알린 뒤 수정과 보안 공지가 배포됐다고 밝혔다."
   tags: ["AI 보안", "제로데이"]
   url: "https://x.com/TheHackersNews/status/2124096705532506230"
   source_url: "https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/"
@@ -147,7 +147,7 @@
 
 - date: "2026-11-22"
   title: "Google Cloud, PHP 세션 처리 취약점 경고"
-  summary: "Google Cloud는 불완전하게 저장된 PHP 세션 파일을 악용하면 코드 실행으로 이어질 수 있는 취약점(CVE-2026-126714)을 경고했으며, 이후 수정된 런타임을 제공했다."
+  summary: "Google Cloud는 PHP의 기본 파일 기반 세션 처리에서 발생하는 원격 코드 실행 취약점(CVE-2026-126714)을 경고했다. 세션 쓰기 중 작업 프로세스가 중단되면 불완전한 파일이 남을 수 있고, 이후 요청이 이를 역직렬화할 때 조작된 데이터가 악용되는 방식이다. Google은 수정된 PHP 런타임을 제공하고, 즉시 업데이트하기 어려운 환경에는 업로드 진행률 세션 기능 비활성화나 파일 외부 저장소로의 세션 이전을 완화 방안으로 안내했다."
   tags: ["클라우드 보안", "PHP"]
   url: "https://x.com/IntCyberDigest/status/2124455348777955393"
   source_url: "https://docs.cloud.google.com/support/bulletins#GCP-2026-090"
@@ -159,7 +159,7 @@
 
 - date: "2026-11-23"
   title: "Entra Connect Health 취약점으로 조직 메타데이터 유출"
-  summary: "Microsoft는 Entra Connect Health API 취약점으로 관리자 이메일과 테넌트 구성 등 메타데이터가 노출됐다고 밝혔으며, 비밀번호·해시·인증 토큰은 노출되지 않았다고 설명했다."
+  summary: "Microsoft가 고객에게 보낸 공지에 따르면 Entra Connect Health API 취약점으로 관리자·기술 담당자 이메일과 테넌트 구성 메타데이터가 무단 조회됐다. 비밀번호·비밀번호 해시·인증 토큰·유효한 암호화 키는 노출 대상에서 제외됐으며, 조사에서 무단 구성 변경은 확인되지 않았다고 설명했다. Microsoft는 서버 측 수정을 완료했지만, 노출된 조직 정보를 이용한 표적 피싱에 대비해 관리자 계정 보호와 감사·로그인 기록 점검을 권고했다."
   tags: ["클라우드 보안", "정보 유출"]
   url: "https://x.com/Cybernews/status/2124867945331376317"
   source_url: "https://www.bleepingcomputer.com/news/security/microsoft-entra-connect-health-flaw-exploited-to-steal-tenant-data/"
@@ -171,7 +171,7 @@
 
 - date: "2026-11-24"
   title: "Chrome, Critical 등급 Variations 취약점 수정"
-  summary: "Google은 Chrome Variations 구성요소의 입력 검증 오류(CVE-2026-134401)를 Critical 등급으로 분류하고 데스크톱용 보안 업데이트를 배포했다."
+  summary: "Google은 Chrome Variations 구성요소의 입력 검증 오류(CVE-2026-134401)를 Critical 등급으로 분류하고 보안 업데이트를 배포했다. 공식 CVE 기록에 따르면 Chrome 158.0.8127.88 이전 버전에서 조작된 HTML 페이지를 처리할 때 샌드박스 밖의 임의 코드 실행으로 이어질 수 있다. CISA의 11월 24일 평가에는 확인된 악용이 없는 것으로 기록돼 있어 실제 공격이 확인된 제로데이와 구분해야 하며, 영향 버전 사용자는 수정 버전으로 업데이트해야 한다."
   tags: ["브라우저 보안", "취약점"]
   url: "https://x.com/TheHackersNews/status/2125140408623931867"
   source_url: "https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_01734282054.html"
@@ -183,7 +183,7 @@
 
 - date: "2026-11-25"
   title: "PAN-OS에서 실제 악용된 Fragnesia 권한 상승 취약점"
-  summary: "Palo Alto Networks는 인터넷에 노출된 PAN-OS 관리 인터페이스를 대상으로 PHP2Shell과 Fragnesia(CVE-2026-46300)를 연계한 공격을 확인하고 패치와 접근 제한을 권고했다."
+  summary: "Palo Alto Networks는 인터넷에 노출된 PAN-OS 관리 인터페이스를 대상으로 Fragnesia(CVE-2026-46300)가 실제 악용된 정황을 확인했다. 공급사가 확인한 공격은 먼저 PHP2Shell을 악용한 뒤 Linux 커널의 로컬 권한 상승 취약점을 연계하는 방식이다. 공지는 관리 인터페이스가 외부에 노출된 장비의 즉시 업데이트와 신뢰할 수 있는 내부 IP로의 접근 제한을 권고하며, 내부로 제한된 환경도 수정 버전 적용을 권장한다."
   tags: ["방화벽", "권한 상승"]
   url: "https://x.com/TheHackersNews/status/2125578074867843514"
   source_url: "https://security.paloaltonetworks.com/PAN-SA-2026-0015"
@@ -195,7 +195,7 @@
 
 - date: "2026-11-26"
   title: "Backloggd, 관리자 도구 침해와 계정정보 유출 공지"
-  summary: "Backloggd는 버그를 악용한 관리자 도구 접근으로 사용자명·이메일·비밀번호 해시 등이 노출됐다고 공지하고, 해당 계정과 같은 비밀번호를 사용한 다른 서비스의 비밀번호 변경을 요청했다."
+  summary: "Backloggd는 11월 25일 서비스 버그를 악용한 공격자가 관리자 도구에 접근해 계정 정보를 조회하고 일부 게임·계정 상태를 변경했다고 공지했다. 노출 정보에는 사용자명·이메일·bcrypt 비밀번호 해시·로그인 IP가 포함됐으며, 게임 기록·리뷰·목록과 외부 결제 서비스는 영향받지 않았다고 설명했다. 운영자는 취약점을 수정하고 모든 세션을 초기화했으며, 같은 비밀번호를 사용한 다른 서비스까지 비밀번호를 바꾸도록 요청했다."
   tags: ["정보 유출", "계정 보안"]
   url: "https://x.com/BackloggdApp/status/2125836709531144329"
   source_url: "https://backloggd.com/security-notices/?=0"
@@ -207,7 +207,7 @@
 
 - date: "2026-11-27"
   title: "Q-Dir·DesktopOK 공식 배포 파일에 원격 제어 악성코드 삽입"
-  summary: "안랩은 Q-Dir와 DesktopOK의 공식 다운로드·업데이트 경로에서 정상 프로그램과 함께 Python 기반 원격 제어 악성코드가 실행되는 변조 파일을 확인했다."
+  summary: "안랩은 Q-Dir와 DesktopOK의 공식 다운로드 및 업데이트 경로에서 악성 설치 파일이 배포된 사실을 확인했다. 변조된 설치 파일은 정상 프로그램을 실행하는 동시에 외부 서버에서 Python 기반 원격 제어 악성코드를 받아 설치하며, 명령 실행·파일 전송·화면 캡처 등의 기능을 제공했다. 기존 정상 프로그램의 업데이트 과정에서도 감염 흔적이 관찰돼, 신규 설치 사용자뿐 아니라 최근 업데이트한 사용자도 파일 해시와 악성코드 실행 흔적을 확인할 필요가 있다."
   tags: ["공급망 보안", "악성코드"]
   url: "https://x.com/TheHackersNews/status/2126247405414944983"
   source_url: "https://asec.ahnlab.com/en/96827/"
@@ -219,7 +219,7 @@
 
 - date: "2026-11-28"
   title: "Hugging Face GGUF 모델에서 발견된 악성 파일과 채팅 템플릿"
-  summary: "보안 연구자가 Hugging Face의 GGUF 모델 5개에서 악성 파일과 명령 실행을 유도하는 채팅 템플릿을 발견해, 모델 배포 파일을 통한 공급망 위협을 보고했다."
+  summary: "Malspark는 Hugging Face 공개 모델 저장소를 조사해 악성 GGUF 모델 5개를 발견했다. 주요 캠페인은 모델 가중치 뒤에 Windows 원격 제어 악성코드를 숨긴 뒤 채팅 템플릿을 바꿔, 모델이 사용자나 도구 실행 권한이 있는 에이전트에게 악성 파일을 꺼내 실행할 명령을 제시하도록 유도했다. 보고된 2,428회는 다운로드 횟수이며 실제 피해자 수와 같지 않고, 모델 파일을 불러오는 것만으로 모든 공격 단계가 자동 실행되는 방식도 아니다."
   tags: ["AI 보안", "공급망 보안"]
   url: "https://x.com/loktar00/status/2126489284735819986"
   source_url: "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
@@ -231,7 +231,7 @@
 
 - date: "2026-11-29"
   title: "난민 신청 안내로 위장한 안드로이드 스파이웨어"
-  summary: "IrpiMedia는 Lookout 등의 분석을 토대로 이탈리아 내무부의 난민 신청 안내 앱을 사칭해 스마트폰의 대화·개인정보·위치를 수집할 수 있는 스파이웨어를 보도했다."
+  summary: "IrpiMedia는 이탈리아 내무부의 난민 신청 안내를 사칭한 Android 앱 FirmaDigitale이 스파이웨어로 사용된 정황을 보도했다. 공식 앱스토어 밖의 배포 페이지와 기관 로고·안내 화면으로 설치를 유도하고, 추가 구성요소를 통해 대화·연락처·문자·위치와 화면 활동 등을 수집할 수 있었다. Lookout이 2024년에 발견한 앱을 토대로 한 조사로, 보도 시점에도 작전 의뢰 주체와 실제 감시 대상자는 확인되지 않았다고 밝혔다."
   tags: ["모바일 보안", "스파이웨어"]
   url: "https://x.com/IntCyberDigest/status/2126746697007267879"
   source_url: "https://www.irpimedia.eu/spyware-falsa-app-del-viminale-prendeva-di-mira-richiedenti-asilo/"

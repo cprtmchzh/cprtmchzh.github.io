@@ -16,9 +16,11 @@ permalink: /scraps/
     <article class="scrap-entry">
       {% if scrap.url and scrap.url != empty %}
       <div class="scrap-preview">
-        <div class="scrap-embed" data-tweet-url="{{ scrap.url | escape }}"></div>
-        <p class="scrap-preview-status" hidden>미리보기를 불러올 수 없습니다. 아래 링크에서 원문을 확인하세요.</p>
-        <a class="scrap-original" href="{{ scrap.url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ scrap.title | escape }} — X 원문 보기">X 원문 보기 <span aria-hidden="true">↗</span></a>
+        <div class="scrap-embed" id="scrap-embed-{{ forloop.index }}" data-tweet-url="{{ scrap.url | escape }}"></div>
+        <p class="scrap-preview-status" hidden>미리보기를 불러올 수 없습니다. 원문 보기에서 확인하세요.</p>
+        <div class="scrap-preview-actions">
+          <button class="scrap-toggle" type="button" aria-expanded="false" aria-controls="scrap-embed-{{ forloop.index }}" hidden>원문 펼치기</button>
+        </div>
       </div>
       {% endif %}
       <div class="scrap-details">
@@ -26,8 +28,13 @@ permalink: /scraps/
         <h2>{{ scrap.title | escape }}</h2>
         <p class="scrap-summary">{{ scrap.summary | escape | newline_to_br }}</p>
         {% if scrap.note and scrap.note != empty %}<p class="scrap-note"><span>메모</span>{{ scrap.note | escape | newline_to_br }}</p>{% endif %}
-        {% if scrap.tags.size > 0 %}<div class="scrap-tags">{% for tag in scrap.tags %}<span>{{ tag | escape }}</span>{% endfor %}</div>{% endif %}
-        {% if scrap.source_url and scrap.source_url != empty %}<div class="scrap-sources"><a href="{{ scrap.source_url | escape }}" target="_blank" rel="noopener noreferrer">참고 자료 <span aria-hidden="true">↗</span></a></div>{% endif %}
+        <div class="scrap-footer">
+          {% if scrap.tags.size > 0 %}<div class="scrap-tags">{% for tag in scrap.tags %}<span>{{ tag | escape }}</span>{% endfor %}</div>{% endif %}
+          <div class="scrap-sources">
+            {% if scrap.url and scrap.url != empty %}<a class="scrap-original" href="{{ scrap.url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ scrap.title | escape }} — X 원문 보기">X 원문 보기 <span aria-hidden="true">↗</span></a>{% endif %}
+            {% if scrap.source_url and scrap.source_url != empty %}<a href="{{ scrap.source_url | escape }}" target="_blank" rel="noopener noreferrer">참고 자료 <span aria-hidden="true">↗</span></a>{% endif %}
+          </div>
+        </div>
       </div>
     </article>
     {% endfor %}
