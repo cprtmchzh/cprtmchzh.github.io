@@ -21,6 +21,10 @@
   <script src="{{ '/assets/js/theme-switch.js' | relative_url }}"></script>
   <link rel="stylesheet" href="{{ '/assets/css/theme-switch.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/entrance-motion.css' | relative_url }}">
+  {% if page.math %}
+  <link rel="stylesheet" href="{{ '/assets/css/math.css' | relative_url }}">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+  {% endif %}
 <link rel="stylesheet" href="{{ '/assets/css/editorial-display.css' | relative_url }}">
 </head>
 <body class="{% if page.collection == 'projects' or page.article_type == 'project' %}article-project{% else %}article-archive{% endif %}">
