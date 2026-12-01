@@ -1,9 +1,9 @@
 ---
-title: "The Sandbox is a Suggestion: AI Agent의 권한을 신뢰할 수 있을까?"
+title: "Trusted Enough to Run: AI Agent의 권한을 신뢰할 수 있을까?"
 date: 2026-11-25 00:00:00 +0900
 category_slug: research-conference
-description: "DEF CON 34 발표를 바탕으로 Claude Code와 Codex의 샌드박스 취약점을 살펴보고, AI 에이전트의 권한 제한과 실제 동작 사이의 차이를 돌아본다."
-tags: ["DEF CON", "AI Agent", "Sandbox", "Claude Code", "Codex", "Conference Review"]
+description: "Black Hat USA 2026 발표를 바탕으로 Claude Code와 Codex의 샌드박스 취약점을 살펴보고, AI 에이전트의 권한 제한과 실제 동작 사이의 차이를 돌아본다."
+tags: ["Black Hat", "AI Agent", "Sandbox", "Claude Code", "Codex", "Conference Review"]
 sample: false
 ---
 
@@ -25,8 +25,8 @@ AI 에이전트는 단순히 텍스트로 된 요청에 응답하는 것이 아�
 
 ## 1. Conference Overview
 
-- **Conference:** DEF CON 34 (2026)
-- **Title:** The Sandbox is a Suggestion: Deconstructing AI Agent Sandboxes
+- **Conference:** Black Hat USA 2026
+- **Title:** Trusted Enough to Run: Breaking AI Agents in Official Workflows
 - **Speaker:** Elad Meged
 - **Organization:** Novee Security
 - **Video:** [YouTube](https://www.youtube.com/watch?v=T2nC96cVpwQ)
@@ -34,7 +34,7 @@ AI 에이전트는 단순히 텍스트로 된 요청에 응답하는 것이 아�
 
 <iframe
   src="https://www.youtube-nocookie.com/embed/T2nC96cVpwQ?playsinline=1"
-  title="YouTube 컨퍼런스 발표 영상"
+  title="Black Hat USA 2026 — Trusted Enough to Run: Breaking AI Agents in Official Workflows"
   width="720"
   height="405"
   loading="lazy"
@@ -48,7 +48,7 @@ Novee Security의 창립 엔지니어이자 보안 연구원인 엘라드 메게
 
 올해 7월에는 Shields.io의 GitHub Actions가 외부인이 작성한 버그 보고서를 처리하는 과정에서 저장소의 이슈와 PR을 무단으로 변경할 수 있는 취약점에 대한 보고서를 공개하였다.
 
-이외에도 AI 에이전트의 실행 환경에 대한 연구를 진행했으며, DEF CON 34에서는 Claude Code, Gemini CLI, Codex의 샌드박스가 실제로 어디까지 에이전트의 행동과 자격 증명을 보호할 수 있는지에 대해 발표하였다. 이후 9월 8일 해당 연구의 상세 내용을 Novee Security의 기술 블로그에 공개했다.
+이외에도 AI 에이전트의 실행 환경에 대한 연구를 진행했으며, Black Hat USA 2026에서는 Claude Code, Gemini CLI, Codex의 샌드박스가 실제로 어디까지 에이전트의 행동과 자격 증명을 보호할 수 있는지에 대해 발표하였다. 이후 9월 8일 해당 연구의 상세 내용을 Novee Security의 기술 블로그에 공개했다.
 
 다음은 그에 대한 내용이다.
 
@@ -237,7 +237,7 @@ Claude Code와 Codex를 비교하면 사용한 보안 기술도 다르고 취약
 
 아무것도 모르고 기본 설정 그대로 에이전트를 사용하는 경우에도 이러한 설계상의 가정을 그대로 받아들이게 되는 셈이다.
 
-발표의 제목인 *The Sandbox is a Suggestion*은 이러한 점을 지적하는 표현이라고 생각한다.
+기술 보고서의 제목에 쓰인 *The Sandbox is a Suggestion*은 이러한 점을 지적하는 표현이라고 생각한다.
 
 샌드박스가 무의미하다는 것이 아니라, 우리가 정의한 제한과 실제로 강제되는 제한이 항상 일치하는 것은 아니라는 의미에 가깝다.
 
@@ -279,7 +279,7 @@ AI가 등장함으로써 전혀 새로운 종류의 취약점이 생겼다기보
 
 ## References
 
-- [DEF CON 34 — The Sandbox is a Suggestion: Deconstructing AI Agent Sandboxes](https://www.youtube.com/watch?v=T2nC96cVpwQ)
+- [Black Hat USA 2026 — Trusted Enough to Run: Breaking AI Agents in Official Workflows](https://www.youtube.com/watch?v=T2nC96cVpwQ)
 - [Novee Security — Breaking Claude Code, Gemini CLI, and Codex Sandboxes](https://novee.security/blog/breaking-ai-agent-sandboxes/)
 - [GitHub Security Advisory — CVE-2026-54316](https://github.com/advisories/GHSA-fg94-h982-f3mm)
 - [Novee Security — GHSA-cf8p-vqfr-29v6](https://novee.security/vulnerabilities/javascript-injection-in-ci-workflow-unauthenticated-issue-tracker-manipulation-via-crafted-bug-report/)
