@@ -32,6 +32,18 @@ AI 에이전트는 단순히 텍스트로 된 요청에 응답하는 것이 아�
 - **Video:** [YouTube](https://www.youtube.com/watch?v=T2nC96cVpwQ)
 - **Technical Report:** [Breaking Claude Code, Gemini CLI, and Codex Sandboxes](https://novee.security/blog/breaking-ai-agent-sandboxes/)
 
+<iframe
+  src="https://www.youtube-nocookie.com/embed/T2nC96cVpwQ?playsinline=1"
+  title="YouTube 컨퍼런스 발표 영상"
+  width="720"
+  height="405"
+  loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"
+  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+  allowfullscreen
+  style="display: block; width: 100%; height: auto; min-height: 200px; aspect-ratio: 16 / 9; margin: 28px 0; border: 0;">
+</iframe>
+
 Novee Security의 창립 엔지니어이자 보안 연구원인 엘라드 메게드(Elad Meged)는 리버스 엔지니어링, 취약점 분석, AI 보안 등 다양한 분야의 연구를 진행하고 있다.
 
 올해 7월에는 Shields.io의 GitHub Actions가 외부인이 작성한 버그 보고서를 처리하는 과정에서 저장소의 이슈와 PR을 무단으로 변경할 수 있는 취약점에 대한 보고서를 공개하였다.
