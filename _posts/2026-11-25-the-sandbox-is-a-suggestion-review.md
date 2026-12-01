@@ -1,6 +1,6 @@
 ---
 title: "The Sandbox is a Suggestion: AI Agent의 권한을 신뢰할 수 있을까?"
-date: 2026-12-02 00:00:00 +0900
+date: 2026-11-25 00:00:00 +0900
 category_slug: research-conference
 description: "DEF CON 34 발표를 바탕으로 Claude Code와 Codex의 샌드박스 취약점을 살펴보고, AI 에이전트의 권한 제한과 실제 동작 사이의 차이를 돌아본다."
 tags: ["DEF CON", "AI Agent", "Sandbox", "Claude Code", "Codex", "Conference Review"]
