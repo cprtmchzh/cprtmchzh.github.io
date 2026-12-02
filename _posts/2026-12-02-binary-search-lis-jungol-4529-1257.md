@@ -235,8 +235,6 @@ $$T(N) \in \Theta(N^2)$$
 
 두 번째 비교에서 원하는 값을 찾을 수 있다.
 
-```
-
 <figure style="margin: 0; text-align: center;">
   <img src="{{ '/assets/archive/binary-search-lis-jungol-4529-1257/binary-search-steps.png' | relative_url }}"
        alt="이분 탐색의 단계별 동작 과정 설명 도식"
