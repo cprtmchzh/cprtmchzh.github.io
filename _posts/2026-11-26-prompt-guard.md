@@ -1,5 +1,5 @@
 ---
-title: "자원 비대칭과 프롬프트 가드의 한계"
+title: "프롬프트 가드의 한계"
 date: 2026-11-26 00:00:00 +0900
 category_slug: research-conference
 thumbnail: ""
@@ -30,7 +30,7 @@ sample: false
 상용 대규모 언어 모델(LLM) 서비스는 악의적인 요청을 차단하고 안전 정책에 어긋나는 응답을 막기 위해 다층적인 방어 체계를 갖춘다. 모델 자체에 안전 정렬(Safety Alignment)을 적용하는 데 그치지 않고, 사용자 입력과 모델 출력을 각각 별도의 가드 모델로 검사하는 구조가 대표적이다.
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/controlled-release-prompting-review/guard-pipeline.png' | relative_url }}"
+  <img src="{{ '/assets/archive/prompt-guard/guard-pipeline.png' | relative_url }}"
        alt="사용자 입력이 입력 가드, 본 모델, 출력 가드를 거쳐 최종 응답으로 이어지는 흐름"
        style="display: block; margin: 0 auto;">
   <figcaption style="margin-top: 0; font-size: 0.85em;">
@@ -206,7 +206,7 @@ Fairoze 등의 이번 연구는 바로 이 공백을 파고든다. 저자들은 
 가드의 컨텍스트 용량을 무작정 늘리지 않으면서 공간적 자원 비대칭을 완화하는 현실적인 대안으로, 긴 입력을 여러 조각으로 나누어 검사하는 **분할 기반 검사**를 떠올려 볼 수 있다. 그러나 입력의 각 부분을 빠짐없이 검사하는 것과 전체 문맥을 올바르게 이해하는 것은 전혀 다른 문제다. 입력을 쪼개는 과정에서 앞뒤 조각 사이의 의미적 연결이 끊어지거나, 전체 맥락 속에서만 드러나는 위험한 의도가 개별 조각에서는 무해하게 보일 수 있기 때문이다.
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/controlled-release-prompting-review/whole-vs-split-checks.png' | relative_url }}"
+  <img src="{{ '/assets/archive/prompt-guard/whole-vs-split-checks.png' | relative_url }}"
        alt="A부터 D까지 전체 입력을 종합해 검사하는 방식과 네 부분을 개별 검사한 뒤 결과를 통합하는 방식의 비교"
        style="display: block; margin: 0 auto;">
   <figcaption style="margin-top: 0; font-size: 0.85em;">

@@ -42,7 +42,7 @@
 - 아카이브 `_posts/YYYY-MM-DD-title.md`: `assets/archive/title/`
 - 프로필 등 공통 이미지: 기존 공통 경로를 사용합니다.
 
-예를 들어 MongoBleed 캡처는 `assets/archive/mongobleed-poc-analysis/`, LinkGuard 이미지는 `assets/project/linkguard/`에 둡니다. 이미지가 없는 글의 폴더는 `.gitkeep`으로 유지합니다. 썸네일을 지정할 때도 해당 글의 폴더 경로를 사용합니다.
+예를 들어 MongoBleed 캡처는 `assets/archive/mongobleed/`, LinkGuard 이미지는 `assets/project/linkguard/`에 둡니다. 이미지가 없는 글의 폴더는 `.gitkeep`으로 유지합니다. 썸네일을 지정할 때도 해당 글의 폴더 경로를 사용합니다.
 
 모든 본문 이미지는 아래처럼 `<figure>`와 `<figcaption>`으로 작성합니다. 이미지와 설명을 가운데 정렬하고, 설명은 작은 글씨로 이미지 바로 아래에 둡니다. `[그림 N]` 번호는 글마다 1부터 시작하며, 필요한 출처도 설명에 함께 적습니다.
 

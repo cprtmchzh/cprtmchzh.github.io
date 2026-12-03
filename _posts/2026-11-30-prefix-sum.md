@@ -1,5 +1,5 @@
 ---
-title: "누적 합(Prefix Sum) — 정올 3135, 1836"
+title: "누적 합"
 date: 2026-11-30 00:00:00 +0900
 category_slug: development
 description: "누적 합의 원리를 정리하고 정올 3135와 1836의 단순 풀이와 개선된 풀이를 비교한다. 시간 복잡도 변화, 파이썬 입력 최적화, 실제 채점 결과를 함께 기록한다."
@@ -8,7 +8,7 @@ sample: false
 math: true
 ---
 
-[이전 글]({{ '/writing/recursion-amortized-analysis/' | relative_url }})에서는 시간 복잡도와 점근 표기법, 그리고 입력 제한을 통해 허용 가능한 시간 복잡도를 판단하는 방법에 대해서 알아보았다.
+[이전 글]({{ '/writing/amortized-analysis/' | relative_url }})에서는 시간 복잡도와 점근 표기법, 그리고 입력 제한을 통해 허용 가능한 시간 복잡도를 판단하는 방법에 대해서 알아보았다.
 
 지금부터는 앞서 학습한 내용을 바탕으로 실제 문제를 해결하고, 다양한 알고리즘을 적용하여 시간 복잡도를 개선해 보고자 한다. 이번에 알아볼 알고리즘은 **누적 합(Prefix Sum)**이다.
 
@@ -142,7 +142,7 @@ $$NM = 10^6 \times 10^6 = 10^{12}$$
 **25점 — 시간 초과**
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/prefix-sum-jungol-3135-1836/3135-naive-time-limit.png' | relative_url }}"
+  <img src="{{ '/assets/archive/prefix-sum/3135-naive-time-limit.png' | relative_url }}"
        alt="정올 3135 초기 풀이 제출 결과: 25점, 시간 초과"
        width="822" height="357"
        style="display: block; margin: 0 auto;">
@@ -207,7 +207,7 @@ $$\Theta(NM) \rightarrow \Theta(N + M)$$
 **95점 — 시간 초과**
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/prefix-sum-jungol-3135-1836/3135-prefix-sum-time-limit.png' | relative_url }}"
+  <img src="{{ '/assets/archive/prefix-sum/3135-prefix-sum-time-limit.png' | relative_url }}"
        alt="정올 3135 누적 합 적용 결과: 95점, 시간 초과"
        width="833" height="364"
        style="display: block; margin: 0 auto;">
@@ -265,7 +265,7 @@ for i in range(count):
 **실행 시간: 2,220ms**
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/prefix-sum-jungol-3135-1836/3135-accepted.png' | relative_url }}"
+  <img src="{{ '/assets/archive/prefix-sum/3135-accepted.png' | relative_url }}"
        alt="정올 3135 입력 최적화 후 제출 결과: 100점, 정답, 2,220ms"
        width="1725" height="812"
        style="display: block; margin: 0 auto;">
@@ -401,7 +401,7 @@ $$T(N) \in \Theta(N^2)$$
 **38점 — 시간 초과**
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/prefix-sum-jungol-3135-1836/1836-naive-time-limit.png' | relative_url }}"
+  <img src="{{ '/assets/archive/prefix-sum/1836-naive-time-limit.png' | relative_url }}"
        alt="정올 1836 단순 풀이 제출 결과: 38점, 시간 초과"
        width="1723" height="724"
        style="display: block; margin: 0 auto;">
@@ -568,7 +568,7 @@ $$
 **실행 시간: 85ms**
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/prefix-sum-jungol-3135-1836/1836-accepted.png' | relative_url }}"
+  <img src="{{ '/assets/archive/prefix-sum/1836-accepted.png' | relative_url }}"
        alt="정올 1836 개선된 풀이 제출 결과: 100점, 정답, 85ms"
        width="1723" height="706"
        style="display: block; margin: 0 auto;">

@@ -1,5 +1,5 @@
 ---
-title: "MongoBleed(CVE-2025-14847) 취약점 분석 및 PoC"
+title: "MongoBleed 분석"
 date: 2026-04-09 00:00:00 +0900
 category_slug: bug-bounty
 thumbnail: ""
@@ -46,7 +46,7 @@ MongoBleed는 MongoDB의 **zlib 압축 메시지 처리 과정에서 초기화�
 MongoDB는 네트워크 통신량을 줄이기 위해 기존 메시지를 압축하고, 이를 `OP_COMPRESSED` 구조로 감싸 전송한다.
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/mongobleed-poc-analysis/op-compressed-message-structure.png' | relative_url }}"
+  <img src="{{ '/assets/archive/mongobleed/op-compressed-message-structure.png' | relative_url }}"
        alt="OP_COMPRESSED 메시지의 MsgHeader, originalOpcode, uncompressedSize, compressorId, 압축 데이터 배치. uncompressedSize 필드가 강조되어 있다."
        style="display: block; margin: 0 auto;">
   <figcaption style="margin-top: 0; font-size: 0.85em;">
@@ -241,7 +241,7 @@ def extract_ascii_strings(data: bytes, min_len: int = 4):
 수집된 데이터를 확인한 결과, **테스트를 위해 DB에 입력해 둔 문자열 일부와 Docker·컨테이너 환경 관련 경로**가 노출된 것을 확인했다.
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/mongobleed-poc-analysis/leaked-memory-strings.png' | relative_url }}"
+  <img src="{{ '/assets/archive/mongobleed/leaked-memory-strings.png' | relative_url }}"
        alt="수집 파일을 문자열로 확인한 화면. 읽기 어려운 바이트 사이에 desktop-containerd와 overlayfs 스냅샷 경로가 나타난다."
        style="display: block; margin: 0 auto;">
   <figcaption style="margin-top: 0; font-size: 0.85em;">
@@ -260,7 +260,7 @@ def extract_ascii_strings(data: bytes, min_len: int = 4):
 사전에 입력해 둔 테스트용 토큰과 Secret Key 문자열 일부가 결과 파일에서 확인됐다. 서버가 이전에 처리했던 데이터가 프로세스 힙 메모리에 남아 있을 때, 본 취약점을 통해 외부로 유출될 수 있음을 보여준다.
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/mongobleed-poc-analysis/filtered-strings.png' | relative_url }}"
+  <img src="{{ '/assets/archive/mongobleed/filtered-strings.png' | relative_url }}"
        alt="수집 결과에서 골라낸 테스트 문자열 조각과 Docker 볼륨, /data/db, /etc/hosts 등의 경로."
        style="display: block; margin: 0 auto;">
   <figcaption style="margin-top: 0; font-size: 0.85em;">
@@ -302,7 +302,7 @@ PoC 실행과 동시에 Wireshark로 로컬 루프백 패킷을 캡처해 실제
 | **노출 문자열** | 오류 응답 페이로드 내부에 포함된 overlayfs·containerd 경로 문자열 확인 |
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/mongobleed-poc-analysis/wireshark-error-response.png' | relative_url }}"
+  <img src="{{ '/assets/archive/mongobleed/wireshark-error-response.png' | relative_url }}"
        alt="Wireshark에서 선택한 MongoDB 오류 응답. 압축 해제된 데이터의 문자열 영역에 BSON 오류 메시지와 containerd·overlayfs 관련 경로가 함께 표시된다."
        style="display: block; margin: 0 auto;">
   <figcaption style="margin-top: 0; font-size: 0.85em;">
@@ -337,7 +337,7 @@ zlib 압축 해제 로직의 핵심 수정 사항은 **할당된 버퍼 크기�
 | **메모리 정보 노출** | 테스트 문자열 및 컨테이너 경로 노출 확인 | 메모리 노출 현상 발생하지 않음 |
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/mongobleed-poc-analysis/patched-retest-request.png' | relative_url }}"
+  <img src="{{ '/assets/archive/mongobleed/patched-retest-request.png' | relative_url }}"
        alt="MongoDB 6.0.27로 업데이트한 뒤 재테스트 중 촬영한 Wireshark 화면. 선택된 항목은 클라이언트에서 서버의 27017 포트로 보낸 요청 패킷이다."
        style="display: block; margin: 0 auto;">
   <figcaption style="margin-top: 0; font-size: 0.85em;">

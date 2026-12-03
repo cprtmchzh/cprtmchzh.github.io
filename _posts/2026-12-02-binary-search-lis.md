@@ -1,5 +1,5 @@
 ---
-title: "이분 탐색(Binary Search)과 최장 증가 부분 수열(LIS) — 정올 4529, 1257"
+title: "이분 탐색과 LIS"
 date: 2026-12-02 00:01:00 +0900
 category_slug: development
 description: "정올 4529번과 1257번을 풀며 선형 탐색을 이분 탐색으로 개선하고, LIS의 길이 계산과 역추적 과정을 정리한다."
@@ -87,7 +87,7 @@ $$N^2 = 2.5 \times 10^{11}$$
 각 원소를 순서대로 처리하면 다음과 같다.
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/binary-search-lis-jungol-4529-1257/lis-append-and-replace.png' | relative_url }}"
+  <img src="{{ '/assets/archive/binary-search-lis/lis-append-and-replace.png' | relative_url }}"
        alt="LIS 수열 추가와 교체 과정 설명 도식"
        width="1774" height="887"
        style="display: block; margin: 0 auto;">
@@ -182,7 +182,7 @@ $$T(N) \in \Theta(N^2)$$
 **55점 — 시간 초과**
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/binary-search-lis-jungol-4529-1257/4529-linear-time-limit.png' | relative_url }}"
+  <img src="{{ '/assets/archive/binary-search-lis/4529-linear-time-limit.png' | relative_url }}"
        alt="정올 4529 선형 탐색 풀이 — 55점, 시간 초과"
        width="1715" height="691"
        style="display: block; margin: 0 auto;">
@@ -236,7 +236,7 @@ $$T(N) \in \Theta(N^2)$$
 두 번째 비교에서 원하는 값을 찾을 수 있다.
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/binary-search-lis-jungol-4529-1257/binary-search-steps.png' | relative_url }}"
+  <img src="{{ '/assets/archive/binary-search-lis/binary-search-steps.png' | relative_url }}"
        alt="이분 탐색의 단계별 동작 과정 설명 도식"
        width="1774" height="887"
        style="display: block; margin: 0 auto;">
@@ -415,7 +415,7 @@ $$\Theta(N^2) \rightarrow \Theta(N \log N)$$
 **실행 시간: 2,376ms**
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/binary-search-lis-jungol-4529-1257/4529-accepted.png' | relative_url }}"
+  <img src="{{ '/assets/archive/binary-search-lis/4529-accepted.png' | relative_url }}"
        alt="정올 4529 이분 탐색 풀이 — 100점, 정답"
        width="1715" height="562"
        style="display: block; margin: 0 auto;">
@@ -575,7 +575,7 @@ LIS의 길이가 `4`이므로 배열을 **뒤에서부터** 순회하면서 `3, 
 반대로 인덱스가 일치하지 않는 원소는 제거할 전깃줄로 분류한다.
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/binary-search-lis-jungol-4529-1257/lis-reconstruction.png' | relative_url }}"
+  <img src="{{ '/assets/archive/binary-search-lis/lis-reconstruction.png' | relative_url }}"
        alt="LIS 역추적 과정과 최종 결과 설명 도식"
        width="1774" height="887"
        style="display: block; margin: 0 auto;">
@@ -694,7 +694,7 @@ $$T(N) \in \Theta(N^2)$$
 **52.4점 — 시간 초과**
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/binary-search-lis-jungol-4529-1257/1257-linear-time-limit.png' | relative_url }}"
+  <img src="{{ '/assets/archive/binary-search-lis/1257-linear-time-limit.png' | relative_url }}"
        alt="정올 1257 선형 탐색 풀이 — 52.4점, 시간 초과"
        width="1715" height="620"
        style="display: block; margin: 0 auto;">
@@ -859,7 +859,7 @@ $$
 **실행 시간: 693ms**
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/binary-search-lis-jungol-4529-1257/1257-accepted.png' | relative_url }}"
+  <img src="{{ '/assets/archive/binary-search-lis/1257-accepted.png' | relative_url }}"
        alt="정올 1257 이분 탐색 풀이 — 100점, 정답"
        width="1715" height="507"
        style="display: block; margin: 0 auto;">

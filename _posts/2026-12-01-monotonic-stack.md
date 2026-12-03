@@ -1,5 +1,5 @@
 ---
-title: "단조 스택(Monotonic Stack) — 정올 1809, 1214"
+title: "단조 스택"
 date: 2026-12-01 00:01:00 +0900
 category_slug: development
 description: "정올 1809번 탑과 1214번 히스토그램을 풀며 단조 스택과 분할 상환 분석으로 시간 복잡도를 개선한 과정을 정리한다."
@@ -96,7 +96,7 @@ $$T(N) \in \Theta(N^2)$$
 **40점 — 시간 초과**
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/monotonic-stack-jungol-1809-1214/1809-naive-time-limit.png' | relative_url }}"
+  <img src="{{ '/assets/archive/monotonic-stack/1809-naive-time-limit.png' | relative_url }}"
        alt="정올 1809 단순 풀이 — 40점, 시간 초과"
        width="1719" height="656"
        style="display: block; margin: 0 auto;">
@@ -340,7 +340,7 @@ $$T(N) \in \Theta(N)$$
 **실행 시간: 241ms**
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/monotonic-stack-jungol-1809-1214/1809-accepted.png' | relative_url }}"
+  <img src="{{ '/assets/archive/monotonic-stack/1809-accepted.png' | relative_url }}"
        alt="정올 1809 단조 스택 풀이 — 100점, 정답"
        width="1716" height="539"
        style="display: block; margin: 0 auto;">
@@ -390,7 +390,7 @@ $$\Theta(N^2) \rightarrow \Theta(N)$$
 문제에서는 각 원소를 높이로 가지는 직사각형을 이어 붙여 만든 히스토그램에서, 하나의 직사각형으로 이루어진 가장 큰 면적을 요구한다.
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/monotonic-stack-jungol-1809-1214/histogram-example.webp' | relative_url }}"
+  <img src="{{ '/assets/archive/monotonic-stack/histogram-example.webp' | relative_url }}"
        alt="히스토그램과 가장 큰 직사각형의 예시"
        style="display: block; margin: 0 auto;">
   <figcaption style="margin-top: 0; font-size: 0.85em;">
@@ -494,7 +494,7 @@ $$NH = 10^5 \times 10^9 = 10^{14}$$
 **55.6점 — 시간 초과**
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/monotonic-stack-jungol-1809-1214/1214-naive-time-limit.png' | relative_url }}"
+  <img src="{{ '/assets/archive/monotonic-stack/1214-naive-time-limit.png' | relative_url }}"
        alt="정올 1214 단순 풀이 — 55.6점, 시간 초과"
        width="1718" height="679"
        style="display: block; margin: 0 auto;">
@@ -643,7 +643,7 @@ print(total)
 **72.2점 — 오답**
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/monotonic-stack-jungol-1809-1214/1214-stack-wrong-answer.png' | relative_url }}"
+  <img src="{{ '/assets/archive/monotonic-stack/1214-stack-wrong-answer.png' | relative_url }}"
        alt="정올 1214 초기 단조 스택 풀이 — 72.2점, 오답"
        width="1719" height="581"
        style="display: block; margin: 0 auto;">
@@ -832,7 +832,7 @@ $$
 **실행 시간: 201ms**
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/monotonic-stack-jungol-1809-1214/1214-accepted.png' | relative_url }}"
+  <img src="{{ '/assets/archive/monotonic-stack/1214-accepted.png' | relative_url }}"
        alt="정올 1214 최종 단조 스택 풀이 — 100점, 정답"
        width="1715" height="548"
        style="display: block; margin: 0 auto;">

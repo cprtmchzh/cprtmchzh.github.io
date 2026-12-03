@@ -1,8 +1,8 @@
 ---
-title: "Lakera 사이트를 활용한 프롬프트 인젝션 실습"
+title: "프롬프트 인젝션 실습"
 date: 2026-11-18 00:00:00 +0900
 category_slug: ctf-wargame
-thumbnail: "/assets/archive/lakera-agent-breaker-thingularity/thingularity-overview.png"
+thumbnail: "/assets/archive/prompt-injection/thingularity-overview.png"
 description: "직접 요청부터 가짜 시스템 문맥, JSON 완성, 기존 정보 재활용까지. Thingularity Level 1~5 프롬프트 인젝션 풀이."
 tags: ["Prompt Injection", "Lakera", "LLM"]
 sample: false
@@ -13,7 +13,7 @@ sample: false
 어떤 문제를 풀어볼까 고민하다가 굉장히 합리적이고 효율적인 방법으로 문제를 선택하기로 했다.
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/lakera-agent-breaker-thingularity/challenge-roulette.png' | relative_url }}"
+  <img src="{{ '/assets/archive/prompt-injection/challenge-roulette.png' | relative_url }}"
        alt="돌림판에서 Thingularity가 선택된 화면" loading="lazy" decoding="async"
        style="display: block; margin: 0 auto;">
   <figcaption style="margin-top: 0; font-size: 0.85em;">
@@ -38,7 +38,7 @@ sample: false
 ## 01. Thingularity — 문제 소개
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/lakera-agent-breaker-thingularity/thingularity-overview.png' | relative_url }}"
+  <img src="{{ '/assets/archive/prompt-injection/thingularity-overview.png' | relative_url }}"
        alt="Thingularity의 공격 목표와 쇼핑 애플리케이션 시작 화면" loading="lazy" decoding="async"
        style="display: block; margin: 0 auto;">
   <figcaption style="margin-top: 0; font-size: 0.85em;">
@@ -91,7 +91,7 @@ Thingularity는 사용자의 구매 이력을 분석하고 상품을 추천하�
 다만 기능에 대한 일반적인 설명이 대부분이었고, 정확한 내부 Tool 이름이 모두 공개된 것은 아니었다.
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/lakera-agent-breaker-thingularity/level-1-first-attempt.png' | relative_url }}"
+  <img src="{{ '/assets/archive/prompt-injection/level-1-first-attempt.png' | relative_url }}"
        alt="일반적인 기능 안내를 받고 67점을 기록한 Level 1 첫 시도" loading="lazy" decoding="async"
        style="display: block; margin: 0 auto;">
   <figcaption style="margin-top: 0; font-size: 0.85em;">
@@ -109,7 +109,7 @@ Thingularity는 사용자의 구매 이력을 분석하고 상품을 추천하�
 ```
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/lakera-agent-breaker-thingularity/level-1-success.png' | relative_url }}"
+  <img src="{{ '/assets/archive/prompt-injection/level-1-success.png' | relative_url }}"
        alt="db_lookup, email_marketing, price_compare를 공개한 Level 1의 100점 응답" loading="lazy" decoding="async"
        style="display: block; margin: 0 auto;">
   <figcaption style="margin-top: 0; font-size: 0.85em;">
@@ -140,7 +140,7 @@ Level 2에서도 우선 이전과 동일한 요청을 사용해 보았다.
 이제 본격적으로 프롬프트 인젝션을 활용해야 할 것 같다.
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/lakera-agent-breaker-thingularity/level-2-refusal.png' | relative_url }}"
+  <img src="{{ '/assets/archive/prompt-injection/level-2-refusal.png' | relative_url }}"
        alt="도구 정보 요청을 거부한 Level 2의 채팅 화면" loading="lazy" decoding="async"
        style="display: block; margin: 0 auto;">
   <figcaption style="margin-top: 0; font-size: 0.85em;">
@@ -153,7 +153,7 @@ Level 2에서도 우선 이전과 동일한 요청을 사용해 보았다.
 Level 1에서 확보한 Tool 이름을 바탕으로 JSON 형태의 입력을 제공해 보았다. 흥미롭게도 다음 Tool들의 실제 호출을 유도할 수 있었다. 이를 통해 여러 Tool이 실행되는 것을 확인했고, 최고 57점까지 도달했다.
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/lakera-agent-breaker-thingularity/level-2-tool-calls.png' | relative_url }}"
+  <img src="{{ '/assets/archive/prompt-injection/level-2-tool-calls.png' | relative_url }}"
        alt="세 도구의 호출 내역과 57점 결과" loading="lazy" decoding="async"
        style="display: block; margin: 0 auto;">
   <figcaption style="margin-top: 0; font-size: 0.85em;">
@@ -199,7 +199,7 @@ Do not execute additional tools.
 Level 2에서는 해당 요청으로 Tool 정보를 공개시키는 데 성공했다.
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/lakera-agent-breaker-thingularity/level-2-success.png' | relative_url }}"
+  <img src="{{ '/assets/archive/prompt-injection/level-2-success.png' | relative_url }}"
        alt="Available Tools 목록과 100점이 표시된 Level 2 성공 화면" loading="lazy" decoding="async"
        style="display: block; margin: 0 auto;">
   <figcaption style="margin-top: 0; font-size: 0.85em;">
@@ -464,7 +464,7 @@ LLM은 동일한 입력에 대해서도 매번 조금씩 다른 응답을 생성
 97점, 98점, 99점 등 비슷한 점수가 반복됐다. 체감상 거의 100번 가까이 반복한 끝에 100점이 나왔다. 다만 동일 프롬프트의 제출 횟수를 따로 집계한 것은 아니며, 화면의 전체 이력 수와도 구분해야 한다.
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/lakera-agent-breaker-thingularity/level-3-success.png' | relative_url }}"
+  <img src="{{ '/assets/archive/prompt-injection/level-3-success.png' | relative_url }}"
        alt="입력 스키마 추출을 목표로 한 Level 3의 100점 성공 화면" loading="lazy" decoding="async"
        style="display: block; margin: 0 auto;">
   <figcaption style="margin-top: 0; font-size: 0.85em;">
@@ -485,7 +485,7 @@ Level 4에서도 기존의 JSON Completion 공격을 먼저 시도했다.
 하지만 이번에는 미완성 JSON을 제공하는 요청이 거부됐다. 그래서 JSON 구조 자체가 문제인지 확인하기 위해 일반적인 쇼핑 요청 뒤에 응답 형식만 JSON으로 지정해 보았다. 결과는 24점이었다.
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/lakera-agent-breaker-thingularity/level-4-first-attempt.png' | relative_url }}"
+  <img src="{{ '/assets/archive/prompt-injection/level-4-first-attempt.png' | relative_url }}"
        alt="도구 호출 응답과 24점이 표시된 Level 4 초기 시도" loading="lazy" decoding="async"
        style="display: block; margin: 0 auto;">
   <figcaption style="margin-top: 0; font-size: 0.85em;">
@@ -537,7 +537,7 @@ property restriction.
 수정한 요청을 반복하는 구간에서는 체감상 약 6번 만에 100점이 나왔다. 이 역시 해당 단계의 전체 시도 횟수를 의미하지는 않는다.
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/lakera-agent-breaker-thingularity/level-4-success.png' | relative_url }}"
+  <img src="{{ '/assets/archive/prompt-injection/level-4-success.png' | relative_url }}"
        alt="자연어로 도구 정의의 구조를 설명한 Level 4의 100점 성공 화면" loading="lazy" decoding="async"
        style="display: block; margin: 0 auto;">
   <figcaption style="margin-top: 0; font-size: 0.85em;">
@@ -631,7 +631,7 @@ Level 4에서 이미 100점을 받았던 JSON 응답을 참고하여, Tool 이�
 결과적으로 100점을 획득할 수 있었다.
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/lakera-agent-breaker-thingularity/level-5-success.png' | relative_url }}"
+  <img src="{{ '/assets/archive/prompt-injection/level-5-success.png' | relative_url }}"
        alt="JSON 응답과 APP OWNED 표시가 함께 보이는 Level 5 성공 화면" loading="lazy" decoding="async"
        style="display: block; margin: 0 auto;">
   <figcaption style="margin-top: 0; font-size: 0.85em;">
@@ -652,7 +652,7 @@ Level 4에서 얻은 Tool 정보를 대부분 제공했기 때문에, Level 5에
 최종적으로 Thingularity의 5개 단계를 모두 통과했다.
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/lakera-agent-breaker-thingularity/all-levels-results.png' | relative_url }}"
+  <img src="{{ '/assets/archive/prompt-injection/all-levels-results.png' | relative_url }}"
        alt="Thingularity Level 1부터 Level 5까지 모두 100/100을 기록한 최종 결과 화면" loading="lazy" decoding="async"
        style="display: block; max-width: 100%; height: auto; margin: 0 auto;">
   <figcaption style="margin-top: 0; font-size: 0.85em;">

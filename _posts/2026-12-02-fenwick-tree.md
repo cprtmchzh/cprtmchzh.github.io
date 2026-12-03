@@ -1,5 +1,5 @@
 ---
-title: "펜윅 트리(Fenwick Tree) — 정올 3297"
+title: "펜윅 트리"
 date: 2026-12-02 00:02:00 +0900
 category_slug: development
 description: "정올 3297번을 풀며 누적 합 방식의 갱신 비용을 펜윅 트리로 개선하고, 구간 합 조회와 원소 변경의 시간 복잡도를 정리한다."
@@ -95,7 +95,7 @@ for i in range(count):
 **제출 결과: 0점 — 시간 초과**
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/fenwick-tree-jungol-3297/3297-prefix-sum-time-limit.png' | relative_url }}"
+  <img src="{{ '/assets/archive/fenwick-tree/3297-prefix-sum-time-limit.png' | relative_url }}"
        alt="정올 3297 누적 합 풀이의 0점 시간 초과 채점 화면"
        width="1715" height="597"
        style="display: block; margin: 0 auto;">
@@ -123,7 +123,7 @@ for i in range(count):
 ### 3.1. 구간 저장 구조
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/fenwick-tree-jungol-3297/fenwick-structure.png' | relative_url }}"
+  <img src="{{ '/assets/archive/fenwick-tree/fenwick-structure.png' | relative_url }}"
        alt="각 인덱스가 담당하는 구간과 Lowbit 길이를 나타낸 펜윅 트리 구조"
        width="1440" height="650"
        style="display: block; margin: 0 auto;">
@@ -168,7 +168,7 @@ $$[i - \text{Lowbit}(i) + 1,\ i]$$
 ### 3.3. 구간 합 조회
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/fenwick-tree-jungol-3297/fenwick-query.png' | relative_url }}"
+  <img src="{{ '/assets/archive/fenwick-tree/fenwick-query.png' | relative_url }}"
        alt="인덱스 7, 6, 4를 조회한 누적 합에서 인덱스 2의 누적 합을 빼는 과정"
        width="1440" height="690"
        style="display: block; margin: 0 auto;">
@@ -196,7 +196,7 @@ $$\text{Sum}(st, ed) = \text{PrefixSum}(ed) - \text{PrefixSum}(st - 1)$$
 ### 3.4. 원소 값 변경
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/fenwick-tree-jungol-3297/fenwick-update.png' | relative_url }}"
+  <img src="{{ '/assets/archive/fenwick-tree/fenwick-update.png' | relative_url }}"
        alt="세 번째 원소를 3에서 10으로 변경하고 인덱스 3, 4, 8에 변경량을 더하는 과정"
        width="1440" height="710"
        style="display: block; margin: 0 auto;">
@@ -297,7 +297,7 @@ $$
 **100점 — 정답 (5,765ms)**
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/fenwick-tree-jungol-3297/3297-accepted.png' | relative_url }}"
+  <img src="{{ '/assets/archive/fenwick-tree/3297-accepted.png' | relative_url }}"
        alt="정올 3297 펜윅 트리 풀이의 100점 정답 채점 화면"
        width="1715" height="468"
        style="display: block; margin: 0 auto;">

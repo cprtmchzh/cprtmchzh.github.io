@@ -1,5 +1,5 @@
 ---
-title: "정렬과 투 포인터(Two Pointer) — 정올 2306"
+title: "정렬과 투 포인터"
 date: 2026-11-30 00:01:00 +0900
 category_slug: development
 description: "정렬과 투 포인터 알고리즘을 활용하여 탐색 과정에서 불필요한 연산을 줄이는 과정을 정올 2306번 풀이로 정리한다."
@@ -79,7 +79,7 @@ $$T(N) \in \Theta(N^2)$$
 실행시켜 보면 놀랍게도 시간 초과가 발생한다.
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/sorting-two-pointer-jungol-2306/2306-naive-time-limit.png' | relative_url }}"
+  <img src="{{ '/assets/archive/two-pointers/2306-naive-time-limit.png' | relative_url }}"
        alt="25점 — 시간 초과 결과"
        width="1718" height="745"
        style="display: block; margin: 0 auto;">
@@ -109,7 +109,7 @@ $$T(N) \in \Theta(N^2)$$
 조건을 만족하는 연속된 구간을 찾아야 하는 경우에 주로 사용되는 방식이다.
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/sorting-two-pointer-jungol-2306/two-pointer-same-direction.png' | relative_url }}"
+  <img src="{{ '/assets/archive/two-pointers/two-pointer-same-direction.png' | relative_url }}"
        alt="같은 방향으로 이동하는 투 포인터 설명 도식"
        width="2172" height="724"
        style="display: block; margin: 0 auto;">
@@ -127,7 +127,7 @@ $$T(N) \in \Theta(N^2)$$
 이번 문제처럼 특정 조건을 만족하는 원소 쌍을 찾아야 하는 경우에 사용할 수 있는 방식이다.
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/sorting-two-pointer-jungol-2306/two-pointer-sorted-array.png' | relative_url }}"
+  <img src="{{ '/assets/archive/two-pointers/two-pointer-sorted-array.png' | relative_url }}"
        alt="정렬 배열의 투 포인터 알고리즘 설명 도식"
        width="2172" height="724"
        style="display: block; margin: 0 auto;">
@@ -236,7 +236,7 @@ print(a, b)
 예를 들어 두 원소를 더했을 때 양수가 나왔다는 것은 현재 합을 감소시켜야 $$0$$에 가까워질 수 있다는 의미이다.
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/sorting-two-pointer-jungol-2306/two-pointer-positive-sum.png' | relative_url }}"
+  <img src="{{ '/assets/archive/two-pointers/two-pointer-positive-sum.png' | relative_url }}"
        alt="합이 양수일 때 투 포인터 이동 원리 설명 도식"
        width="2172" height="724"
        style="display: block; margin: 0 auto;">
@@ -270,7 +270,7 @@ $$A_k + A_j > A_i + A_j > 0 \quad (\text{예: } A_{i+1} + A_j > A_i + A_j > 0)$$
 ## 5. 예상치 못한 시간 초과
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/sorting-two-pointer-jungol-2306/2306-two-pointer-time-limit.png' | relative_url }}"
+  <img src="{{ '/assets/archive/two-pointers/2306-two-pointer-time-limit.png' | relative_url }}"
        alt="70점 — 시간 초과 결과"
        width="1718" height="710"
        style="display: block; margin: 0 auto;">
@@ -341,7 +341,7 @@ print(a, b)
 ```
 
 <figure style="margin: 0; text-align: center;">
-  <img src="{{ '/assets/archive/sorting-two-pointer-jungol-2306/2306-accepted.png' | relative_url }}"
+  <img src="{{ '/assets/archive/two-pointers/2306-accepted.png' | relative_url }}"
        alt="100점 — 정답 결과"
        width="1717" height="604"
        style="display: block; margin: 0 auto;">
