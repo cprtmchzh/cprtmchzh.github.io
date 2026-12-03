@@ -16,6 +16,7 @@ exclude:
   - Gemfile.lock
   - _templates
   - experiments
+  - _local
   - preview.html
   - .gitignore
 defaults:

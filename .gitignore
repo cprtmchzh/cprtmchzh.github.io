@@ -6,3 +6,7 @@ _site/
 .vendor/
 Gemfile.lock
 .DS_Store
+
+# Local implementation work and documents are not blog source.
+/experiments/
+/_local/
