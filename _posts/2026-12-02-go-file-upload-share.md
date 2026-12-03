@@ -52,16 +52,8 @@ sample: false
 
 <figure style="margin: 0; text-align: center;">
   <img src="{{ '/assets/archive/go-file-upload-share/upload-form-local.png' | relative_url }}" alt="PNG 한 개와 최대 4MB 제한을 안내하는 로컬 업로드 폼" style="display: block; margin: 0 auto;">
-  <figcaption style="margin-top: 0; font-size: 0.85em;">[그림 2] 로컬 업로드 화면. 공유 기능과 배포용 업로드 키 입력란을 연결하기 전 단계다.</figcaption>
+  <figcaption style="margin-top: 0; font-size: 0.85em;">[그림 2] 로컬 업로드 화면. 공유 기능과 배포용 업로드 키 입력란을 연결하기 전 단계.</figcaption>
 </figure>
-
-이제 실제 go를 이용해서 백엔드 구현을 진행하겠습니다. 지정한 에러코드는 다음과 같습니다.
-
-- 정상 : 201 + 파일 생성
-- 위장 및 손상 : 415
-- 경로 조작 파일명 : 400
-- 용량 초과 : 413
-- 저장 파일 URL 다운로드 링크 없이 직접 접근 : 404
 
 ## 03. 실제 구현에 맞춰 구조 정리하기
 
