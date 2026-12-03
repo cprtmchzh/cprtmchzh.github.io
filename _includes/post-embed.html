@@ -1,0 +1,12 @@
+<section class="post-embed" aria-labelledby="embed-{{ include.post.slug }}">
+  <div class="post-embed-meta">
+    <span>게시글</span>
+    <time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: '%Y.%m.%d' }}</time>
+  </div>
+  <h3 id="embed-{{ include.post.slug }}">{{ include.post.title | escape }}</h3>
+  <p class="post-embed-summary">{{ include.post.description | escape }}</p>
+  <div class="post-embed-footer">
+    <span>{{ site.short_title | escape }}</span>
+    <a class="post-embed-link" href="{{ include.post.url | relative_url }}" aria-label="{{ include.post.title | escape }} 원문 읽기">원문 읽기 <span aria-hidden="true">→</span></a>
+  </div>
+</section>
