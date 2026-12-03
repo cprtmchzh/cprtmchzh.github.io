@@ -1,5 +1,5 @@
 ---
-title: "프롬프트 가드의 한계"
+title: "자원 비대칭과 프롬프트 가드의 한계"
 date: 2026-11-26 00:00:00 +0900
 category_slug: research-conference
 thumbnail: ""

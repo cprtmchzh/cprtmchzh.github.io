@@ -1,5 +1,5 @@
 ---
-title: "프롬프트 인젝션 실습"
+title: "Lakera 사이트를 활용한 프롬프트 인젝션 실습"
 date: 2026-11-18 00:00:00 +0900
 category_slug: ctf-wargame
 thumbnail: "/assets/archive/prompt-injection/thingularity-overview.png"

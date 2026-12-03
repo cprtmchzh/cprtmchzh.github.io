@@ -1,5 +1,5 @@
 ---
-title: "AI 에이전트 샌드박스"
+title: "Trusted Enough to Run: AI Agent의 권한을 신뢰할 수 있을까?"
 date: 2026-11-25 00:00:00 +0900
 category_slug: research-conference
 description: "Black Hat USA 2026 발표와 Novee Security 기술 보고서를 바탕으로 Claude Code와 Codex의 샌드박스 취약점을 살펴보고, AI 에이전트의 권한 제한과 실제 동작 사이의 차이를 돌아본다."

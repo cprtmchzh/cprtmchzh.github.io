@@ -1,5 +1,5 @@
 ---
-title: "활동 회고"
+title: "지금까지의 활동 정리"
 date: 2026-11-12 00:00:00 +0900
 category_slug: technical-writing
 thumbnail: ""
@@ -10,9 +10,9 @@ sample: false
 
 - [LinkGuard]({{ '/projects/linkguard/' | relative_url }})
 - [SDN 기반 네트워크 보안 플랫폼]({{ '/projects/sdn-platform/' | relative_url }})
-- [AI 보안 교육 후기]({{ '/writing/ai-course/' | relative_url }})
-- [MongoBleed 분석]({{ '/writing/mongobleed/' | relative_url }})
-- [패킷 캡처 구현]({{ '/writing/packet-capture/' | relative_url }})
+- [2026 AI보안 기술개발 교육과정(네트워크반) 수료 후기]({{ '/writing/ai-course/' | relative_url }})
+- [MongoBleed(CVE-2025-14847) 취약점 분석 및 PoC]({{ '/writing/mongobleed/' | relative_url }})
+- [네트워크 패킷 캡처 프로그램 구현]({{ '/writing/packet-capture/' | relative_url }})
 
 이번 미션을 진행하면서 지금까지 참여했던 활동들을 하나씩 돌아보았다. 개발 프로젝트부터 보안 교육, CTF, 컨퍼런스까지 생각보다 다양한 활동을 경험했지만, 막상 블로그에 정리하려고 보니 기록이 남아 있지 않은 경우가 꽤 많았다.
 

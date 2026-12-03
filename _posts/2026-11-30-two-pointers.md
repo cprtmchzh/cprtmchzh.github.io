@@ -1,5 +1,5 @@
 ---
-title: "정렬과 투 포인터"
+title: "정렬과 투 포인터(Two Pointer) — 정올 2306"
 date: 2026-11-30 00:01:00 +0900
 category_slug: development
 description: "정렬과 투 포인터 알고리즘을 활용하여 탐색 과정에서 불필요한 연산을 줄이는 과정을 정올 2306번 풀이로 정리한다."

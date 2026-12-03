@@ -1,5 +1,5 @@
 ---
-title: "펜윅 트리"
+title: "펜윅 트리(Fenwick Tree) — 정올 3297"
 date: 2026-12-02 00:02:00 +0900
 category_slug: development
 description: "정올 3297번을 풀며 누적 합 방식의 갱신 비용을 펜윅 트리로 개선하고, 구간 합 조회와 원소 변경의 시간 복잡도를 정리한다."

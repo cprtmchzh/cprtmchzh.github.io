@@ -1,5 +1,5 @@
 ---
-title: "단조 스택"
+title: "단조 스택(Monotonic Stack) — 정올 1809, 1214"
 date: 2026-12-01 00:01:00 +0900
 category_slug: development
 description: "정올 1809번 탑과 1214번 히스토그램을 풀며 단조 스택과 분할 상환 분석으로 시간 복잡도를 개선한 과정을 정리한다."

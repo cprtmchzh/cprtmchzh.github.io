@@ -1,5 +1,5 @@
 ---
-title: "나의 가치와 목표"
+title: "'나'에 대해 기록하기"
 date: 2026-11-09 03:36:27 +0900
 category_slug: technical-writing
 thumbnail: ""

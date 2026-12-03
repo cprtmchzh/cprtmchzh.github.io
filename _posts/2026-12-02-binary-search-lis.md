@@ -1,5 +1,5 @@
 ---
-title: "이분 탐색과 LIS"
+title: "이분 탐색(Binary Search)과 최장 증가 부분 수열(LIS) — 정올 4529, 1257"
 date: 2026-12-02 00:01:00 +0900
 category_slug: development
 description: "정올 4529번과 1257번을 풀며 선형 탐색을 이분 탐색으로 개선하고, LIS의 길이 계산과 역추적 과정을 정리한다."

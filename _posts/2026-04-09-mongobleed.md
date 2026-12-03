@@ -1,5 +1,5 @@
 ---
-title: "MongoBleed 분석"
+title: "MongoBleed(CVE-2025-14847) 취약점 분석 및 PoC"
 date: 2026-04-09 00:00:00 +0900
 category_slug: bug-bounty
 thumbnail: ""
