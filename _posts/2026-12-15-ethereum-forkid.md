@@ -3,13 +3,8 @@ title: "EIP-2124 & EIP-6122: 이더리움 ForkID"
 date: 2026-12-15 00:00:00 +0900
 category_slug: technical-writing
 description: "이더리움 devp2p ForkID(EIP-2124·EIP-6122) 구조, 교차 검증 규칙 및 go-ethereum 구현 분석"
-tags: ["Network", "Research"]
+tags: ["Network", "Research", "Ethereum", "devp2p"]
 sample: false
----
-
-> **표준:** EIP-2124, EIP-6122<br>
-> **키워드:** devp2p, ForkID, CRC32, ENR, go-ethereum
-
 ---
 
 ## 1. 개요
