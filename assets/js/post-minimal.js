@@ -107,10 +107,71 @@ document.addEventListener('DOMContentLoaded',()=>{
       reveal.observe(heading);
     });
   }
-  // Wrap Markdown tables so narrow displays can scroll horizontally.
+  // Wrap Markdown tables so narrow displays can scroll horizontally,
+  // and classify column widths/tokens to avoid awkward mid-word wrapping.
+  const measureVisual=(text)=>{
+    let len=0;
+    for(const ch of text.trim()){
+      if(/[\u3130-\u318F\uAC00-\uD7A3\u4E00-\u9FFF]/.test(ch))len+=1.7;
+      else if(/[\s.,:;|!()[\]'"·/-]/.test(ch))len+=0.65;
+      else len+=1;
+    }
+    return len;
+  };
+  const protectTableTokens=(cell)=>{
+    const walker=document.createTreeWalker(cell,NodeFilter.SHOW_TEXT);
+    const nodes=[];
+    let n;
+    while((n=walker.nextNode())){
+      const p=n.parentElement;
+      if(!p||p.closest('code,a,math,mjx-container,.MathJax,.table-token,script,style'))continue;
+      if(/\b[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+\b/.test(n.nodeValue))nodes.push(n);
+    }
+    nodes.forEach(node=>{
+      const frag=document.createDocumentFragment();
+      const parts=node.nodeValue.split(/(\b[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+\b)/g);
+      parts.forEach(part=>{
+        if(!part)return;
+        if(/^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+$/.test(part)&&part.length<=22){
+          const span=document.createElement('span');span.className='table-token';span.textContent=part;frag.appendChild(span);
+        }else{
+          frag.appendChild(document.createTextNode(part));
+        }
+      });
+      node.parentNode.replaceChild(frag,node);
+    });
+  };
   content.querySelectorAll('table').forEach(table=>{
-    if(table.parentElement.classList.contains('table-shell'))return;
-    const shell=document.createElement('div');shell.className='table-shell';shell.tabIndex=0;shell.setAttribute('role','region');shell.setAttribute('aria-label','좌우로 이동 가능한 표');table.parentNode.insertBefore(shell,table);shell.appendChild(table);
+    if(!table.parentElement.classList.contains('table-shell')){
+      const shell=document.createElement('div');shell.className='table-shell';shell.tabIndex=0;shell.setAttribute('role','region');shell.setAttribute('aria-label','좌우로 이동 가능한 표');table.parentNode.insertBefore(shell,table);shell.appendChild(table);
+    }
+    table.querySelectorAll('th code, td code').forEach(code=>{
+      const txt=(code.textContent||'').trim();
+      if(/\s/.test(txt)||txt.length>38)code.classList.add('code-wrap');
+    });
+    table.querySelectorAll('th, td').forEach(protectTableTokens);
+    const rows=Array.from(table.querySelectorAll('tr'));
+    const hasSpans=rows.some(tr=>Array.from(tr.children).some(c=>c.colSpan>1||c.rowSpan>1));
+    if(hasSpans||!rows.length)return;
+    const colCount=rows[0].children.length;
+    if(!colCount)return;
+    const bodyRows=Array.from(table.querySelectorAll('tbody tr'));
+    const targetRows=bodyRows.length?bodyRows:rows;
+    const colMax=new Array(colCount).fill(0);
+    targetRows.forEach(tr=>{
+      Array.from(tr.children).forEach((cell,idx)=>{
+        if(idx<colCount)colMax[idx]=Math.max(colMax[idx],measureVisual(cell.textContent||''));
+      });
+    });
+    for(let idx=0;idx<colCount;idx++){
+      let cls='';
+      if(colMax[idx]>0&&colMax[idx]<=20)cls='table-col-nowrap';
+      else if(colCount===2&&idx===0&&colMax[idx]<=30&&colMax[1]>30)cls='table-col-label';
+      else if(colCount>=3&&colMax[idx]>34)cls='table-col-prose';
+      else if(colCount>=3&&colMax[idx]>20)cls='table-col-mid';
+      if(!cls)continue;
+      rows.forEach(tr=>{const cell=tr.children[idx];if(cell)cell.classList.add(cls);});
+    }
   });
   // Support Rouge .highlighter-rouge .highlight pre and plain fenced pre > code.
   content.querySelectorAll('pre').forEach(pre=>{

@@ -215,3 +215,20 @@ body {-webkit-font-smoothing:auto;text-rendering:optimizeLegibility}
  .post-aside .related-section{flex:0 0 auto}
  .post-aside .related-posts{max-height:120px;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin}
 }
+
+/* Table readability: keep inline code/tokens intact and avoid crushed columns. */
+.post-content table{min-width:0}
+.post-content th,.post-content td{padding:11px 14px;min-width:0;word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
+.post-content th code,.post-content td code{white-space:nowrap;word-break:keep-all;overflow-wrap:normal}
+.post-content td code.code-wrap{white-space:normal;word-break:normal;overflow-wrap:break-word}
+.post-content .table-token{white-space:nowrap}
+.post-content th.table-col-nowrap,.post-content td.table-col-nowrap{white-space:nowrap}
+.post-content th.table-col-label,.post-content td.table-col-label{white-space:nowrap}
+.post-content td.table-col-mid{min-width:135px}
+.post-content td.table-col-prose{min-width:190px}
+@media(max-width:760px){
+  .post-content th,.post-content td{padding:9px 11px}
+  .post-content th.table-col-label,.post-content td.table-col-label{white-space:normal;min-width:120px}
+  .post-content td.table-col-mid{min-width:115px}
+  .post-content td.table-col-prose{min-width:165px}
+}
