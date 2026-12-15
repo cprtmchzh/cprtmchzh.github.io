@@ -162,7 +162,7 @@ EIP-5793은 공짜 최적화가 아니라 명확한 트레이드오프를 전제
 | 파일 | 역할 |
 | :--- | :--- |
 | **`eth/protocols/eth/protocol.go`** | `NewPooledTransactionHashesPacket` 구조체와 메시지 코드(`0x08`) 정의 |
-| **`eth/protocols/eth/handlers.go`** | 수신 패킷의 배열 길이 일치 검증 및 `TxFetcher.Notify` 전달 |
+| **`eth/protocols/eth/handler.go`** | 수신 패킷 라우팅(`handleNewPooledTransactionHashes`), 배열 길이 검증 및 `TxFetcher.Notify` 전달 |
 | **`eth/fetcher/tx_fetcher.go`** | 공지 대기열 관리, `type`·`size` 기반 배치 할당, 수신 본문 메타데이터 대조 및 피어 차단 |
 
 ### 구현 포인트
