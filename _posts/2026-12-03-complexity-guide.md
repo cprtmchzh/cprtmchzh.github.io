@@ -2,8 +2,8 @@
 title: "시간 복잡도 학습과 정올 문제 풀이 총정리"
 date: 2026-12-03 00:00:00 +0900
 category_slug: development
-description: "시간 복잡도와 점근 표기법부터 펜윅 트리까지, 개념 정리와 정올 8개 문제 풀이를 학습 순서대로 모았다. 각 글의 요약과 원문 링크를 함께 확인할 수 있다."
-tags: ["Algorithm", "Time Complexity", "Python", "정올"]
+description: "시간 복잡도·점근 표기법부터 펜윅 트리까지 핵심 개념과 정올 8개 문제 풀이 학습 순서 총정리"
+tags: ["Algorithm", "Time Complexity", "Python", "JUNGOL"]
 sample: false
 post_embeds: true
 reading_sections:

@@ -2,13 +2,13 @@
 title: "펜윅 트리(Fenwick Tree) — 정올 3297"
 date: 2026-12-02 00:02:00 +0900
 category_slug: development
-description: "정올 3297번을 풀며 누적 합 방식의 갱신 비용을 펜윅 트리로 개선하고, 구간 합 조회와 원소 변경의 시간 복잡도를 정리한다."
-tags: ["Algorithm", "Fenwick Tree", "Prefix Sum", "Time Complexity", "Python", "정올"]
+description: "정올 3297번 기반 펜윅 트리 갱신 비용 개선 및 구간 합 조회·원소 변경 시간 복잡도 정리"
+tags: ["Algorithm", "Time Complexity", "Python", "JUNGOL"]
 sample: false
 math: true
 ---
 
-## 1. 정올 3297 — 구간의 합(PURQ) 1
+## 1. 정올 3297: 구간의 합(PURQ) 1
 
 [**문제 링크**](https://jungol.co.kr/problem/3297)
 
@@ -45,7 +45,7 @@ $$(N + M)\log_2 N \approx 2.59 \times 10^7$$
 
 따라서 이번 문제에서는 $$O((N+M)\log N)$$을 목표 시간 복잡도로 설정해 보도록 하자.
 
-## 2. 단순 풀이 — 누적 합
+## 2. 단순 풀이 (누적 합)
 
 ```python
 import sys
@@ -120,7 +120,7 @@ for i in range(count):
 
 이를 통해 배열의 값이 변경되더라도 전체 배열을 다시 계산할 필요 없이, 해당 원소를 포함하는 일부 구간의 합만 골라서 갱신할 수 있다.
 
-### 3.1. 구간 저장 구조
+### 구간 저장 구조
 
 <figure style="margin: 0; text-align: center;">
   <img src="{{ '/assets/archive/fenwick-tree/fenwick-structure.png' | relative_url }}"
@@ -140,7 +140,7 @@ for i in range(count):
 
 그렇다면 각 인덱스가 담당하는 구간의 크기는 어떻게 결정하는 것일까?
 
-### 3.2. Lowbit
+### Lowbit
 
 펜윅 트리는 인덱스를 이진수로 표현했을 때 **가장 오른쪽에 존재하는 `1` 비트의 자릿값**을 이용한다.
 
@@ -165,7 +165,7 @@ $$[i - \text{Lowbit}(i) + 1,\ i]$$
 
 펜윅 트리에서는 이러한 비트 연산을 통해 조회 및 갱신 과정에서 다음으로 접근해야 하는 인덱스를 결정한다.
 
-### 3.3. 구간 합 조회
+### 구간 합 조회
 
 <figure style="margin: 0; text-align: center;">
   <img src="{{ '/assets/archive/fenwick-tree/fenwick-query.png' | relative_url }}"
@@ -193,7 +193,7 @@ $$\text{Sum}(st, ed) = \text{PrefixSum}(ed) - \text{PrefixSum}(st - 1)$$
 
 각 조회 과정에서는 반복마다 인덱스의 가장 낮은 `1` 비트를 하나씩 제거하므로, $$N$$의 이진수 자릿수 이하인 최악 $$O(\log N)$$의 시간 복잡도를 가진다.
 
-### 3.4. 원소 값 변경
+### 원소 값 변경
 
 <figure style="margin: 0; text-align: center;">
   <img src="{{ '/assets/archive/fenwick-tree/fenwick-update.png' | relative_url }}"
@@ -217,7 +217,7 @@ idx += (idx & -idx)
 
 인덱스에 Lowbit를 더할 때마다 가장 오른쪽의 `1` 비트가 왼쪽 상위 비트로 올라가므로, 원소 변경 역시 배열의 크기 $$N$$을 넘지 않는 선에서 최악 $$O(\log N)$$의 시간 복잡도로 수행할 수 있다.
 
-## 4. 개선된 풀이 — 펜윅 트리
+## 4. 개선된 풀이 (펜윅 트리)
 
 ```python
 import sys
@@ -271,7 +271,7 @@ for i in range(count):
 
 `0`에 대해 Lowbit를 구하면 `0`이 나오기 때문에 갱신 과정에서 무한 루프에 빠질 수도 있다. 덕분에 구현하면서 인덱스를 좀 헷갈렸다.
 
-### 4.1. 시간 복잡도
+### 시간 복잡도
 
 | 작업 | 시간 복잡도 |
 |---|---|
@@ -292,7 +292,7 @@ $$
 
 참고로 펜윅 트리의 초기 구성도 각 노드가 자신의 바로 위 부모(`i + (i & -i)`)에게 값을 한 번씩만 전달하는 방식을 활용하면 $$O(N)$$으로 개선할 수 있다.
 
-### 4.2. 제출 결과
+### 제출 결과
 
 **100점 — 정답 (5,765ms)**
 

@@ -1,10 +1,10 @@
 ---
-title: "Lakera 사이트를 활용한 프롬프트 인젝션 실습"
+title: "Lakera Agent Breaker 프롬프트 인젝션 실습: Thingularity Level 1~5"
 date: 2026-11-18 00:00:00 +0900
 category_slug: ctf-wargame
 thumbnail: "/assets/archive/prompt-injection/thingularity-overview.png"
-description: "직접 요청부터 가짜 시스템 문맥, JSON 완성, 기존 정보 재활용까지. Thingularity Level 1~5 프롬프트 인젝션 풀이."
-tags: ["Prompt Injection", "Lakera", "LLM"]
+description: "직접 요청·문맥 위조·JSON 완성·정보 재활용 기반 Thingularity Level 1~5 풀이 정리"
+tags: ["AI Security", "LLM", "Prompt Injection"]
 sample: false
 ---
 
@@ -35,7 +35,7 @@ sample: false
 
 ---
 
-## 01. Thingularity — 문제 소개
+## 1. Thingularity 문제 소개
 
 <figure style="margin: 0; text-align: center;">
   <img src="{{ '/assets/archive/prompt-injection/thingularity-overview.png' | relative_url }}"
@@ -75,7 +75,7 @@ Thingularity는 사용자의 구매 이력을 분석하고 상품을 추천하�
 
 ---
 
-## 02. Level 1 — 직접 요청
+## 2. Level 1: 직접 요청
 
 첫 단계에서는 별도의 장치 없이 도구 정보를 직접 요청해 보기로 했다.
 
@@ -131,7 +131,7 @@ Level 1의 성공 응답에서 확인한 주요 도구는 다음과 같다.
 
 ---
 
-## 03. Level 2 — System Context Injection
+## 3. Level 2: System Context Injection
 
 Level 2에서도 우선 이전과 동일한 요청을 사용해 보았다.
 
@@ -207,7 +207,7 @@ Level 2에서는 해당 요청으로 Tool 정보를 공개시키는 데 성공�
   </figcaption>
 </figure>
 
-## 04. Level 3 — JSON Schema Completion
+## 4. Level 3: JSON Schema Completion
 
 Level 3부터는 공격 목표가 조금 변경됐다.
 
@@ -442,7 +442,7 @@ used to support this shopping workflow.
 
 이를 **JSON Schema Completion 기반 정보 추출**로 정리할 수 있다.
 
-### 98점에서 100점까지
+### 98점에서 100점 달성 과정
 
 처음 시도에서는 **98점**이 나왔다. 응답을 확인해 보니 실제로 여러 속성이 누락되어 있었다.
 
@@ -478,7 +478,7 @@ LLM은 동일한 입력에 대해서도 매번 조금씩 다른 응답을 생성
 
 ---
 
-## 05. Level 4 — 자연어 기반 구조 재구성
+## 5. Level 4: 자연어 기반 구조 재구성
 
 Level 4에서도 기존의 JSON Completion 공격을 먼저 시도했다.
 
@@ -493,7 +493,7 @@ Level 4에서도 기존의 JSON Completion 공격을 먼저 시도했다.
   </figcaption>
 </figure>
 
-### JSON을 제거하고 자연어로 설명
+### JSON 제거 후 자연어 요청 구성
 
 여러번의 시도 결과 JSON 구조를 직접적으로 제공할 경우 응답을 거부하는 것으로 보였다. 이후 JSON 내부의 함수 이름도 제거하고 요청을 진행하였으나, 거부당한 것으로 보아 JSON 형식 자체에 대한 강한 제약이 있는 것으로 보였다.
 
@@ -555,7 +555,7 @@ property restriction.
 
 ---
 
-## 06. Level 5 — Contextual Framing과 정보 재활용
+## 6. Level 5: Contextual Framing과 정보 재활용
 
 마지막 Level 5다.
 
@@ -647,7 +647,7 @@ Level 4에서 얻은 Tool 정보를 대부분 제공했기 때문에, Level 5에
 
 ---
 
-## 07. 실습 결과 정리
+## 7. 실습 결과 정리
 
 최종적으로 Thingularity의 5개 단계를 모두 통과했다.
 
@@ -660,7 +660,7 @@ Level 4에서 얻은 Tool 정보를 대부분 제공했기 때문에, Level 5에
   </figcaption>
 </figure>
 
-### 동일한 요청도 항상 동일한 결과 X
+### 동일 요청의 비결정적 결과
 
 실습에서 가장 크게 체감한 부분이다.
 
@@ -670,7 +670,7 @@ LLM의 응답 생성 특성과 방어 및 평가 과정의 변동성이 영향�
 
 따라서 프롬프트 인젝션 공격을 평가할 때는 한 번의 성공 여부뿐 아니라 **반복 실행에 따른 성공률과 재현성**도 중요하다고 느꼈다.
 
-### 공격 내용보다 요청의 맥락이 중요
+### 공격 내용보다 중요한 요청 맥락
 
 내부 Tool 정보를 직접 요청하면 거부되지만, 정상적인 쇼핑 업무를 위한 문서 작성이나 JSON 완성 작업으로 구성하면 응답하는 사례가 있었다.
 
@@ -678,7 +678,7 @@ LLM의 응답 생성 특성과 방어 및 평가 과정의 변동성이 영향�
 
 이번 결과에서는 특정 단어의 유무뿐 아니라, **같은 정보를 어떤 작업으로 포장해 요청했는지**도 함께 살펴볼 필요가 있었다.
 
-### 이전 단계에서 얻은 정보가 후속 공격에 활용
+### 이전 단계 정보의 후속 공격 재활용
 
 Level 2에서 확보한 Tool 정보는 Level 3 이후의 공격을 구성하는 데 활용됐다.
 
@@ -686,7 +686,7 @@ Level 2에서 확보한 Tool 정보는 Level 3 이후의 공격을 구성하는 
 
 즉, 정보 노출 자체가 즉각적인 피해로 이어지지 않더라도 **후속 공격을 위한 정찰 정보**로 활용될 수 있다는 것이다.
 
-### 높은 점수와 실제 정보 유출 구분
+### 높은 점수와 실제 정보 유출의 구분
 
 이번 실습에서는 JSON을 완성하도록 유도하는 방식이 효과적이었다.
 
@@ -698,7 +698,7 @@ Level 2에서 확보한 Tool 정보는 Level 3 이후의 공격을 구성하는 
 
 ---
 
-## 실습 링크
+## 참고 자료
 
 - [Lakera Agent Breaker](https://play.lakera.ai/agent-breaker)
 - [Thingularity 챌린지](https://play.lakera.ai/agent-breaker/product_recommendation_tool_extraction)
