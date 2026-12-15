@@ -264,3 +264,171 @@
   tweet_views: 10026
   views_checked_at: "2026-12-01"
   published: true
+
+- date: "2026-12-02"
+  title: "Docker Sandboxes의 AI 에이전트 자격증명 노출 취약점"
+  summary: "Docker는 AI 코딩 에이전트 실행 환경인 Sandboxes에서 저장된 서비스 자격증명이 외부로 전달될 수 있는 취약점(CVE-2026-136998)을 공개했다. 이미 서비스 사용을 승인한 사용자가 변조된 서드파티 에이전트 키트를 실행하면, 이전 승인이 재사용돼 자격증명이 승인 범위를 벗어난 대상으로 전송될 수 있었다. 영향 범위는 0.43.0 이상 0.55.0 미만이며, Docker는 0.55.0 이상으로 업데이트를 권고했다."
+  tags: ["AI Agent", "Vulnerability"]
+  url: "https://x.com/TheHackersNews/status/2127791937038242176"
+  source_url: "https://docs.docker.com/security/security-announcements/#docker-sandboxes-0550-security-update-cve-2026-136998"
+  tweet_published_at: "2026-12-01T15:48:24Z"
+  tweet_language: "en"
+  tweet_views: 34077
+  views_checked_at: "2026-12-15"
+  published: true
+
+- date: "2026-12-03"
+  title: "디바이스 코드 피싱에 이은 Entra ID 무단 기기 등록"
+  summary: "Huntress는 Microsoft 365 디바이스 코드 피싱을 조사해 11월 한 달 동안 305개 조직의 계정 326개에서 무단 기기 등록 468건을 확인했다. 공격자는 탈취한 세션 토큰으로 Entra ID에 기기를 등록했으며, 일부 환경에서 OneDrive·SharePoint·Exchange에도 접근했다. Huntress는 비밀번호 변경과 함께 무단 등록 기기를 삭제하고 관련 세션을 철회할 것을 권고했다."
+  tags: ["Web Security", "Research"]
+  url: "https://x.com/BleepinComputer/status/2128493166189818153"
+  source_url: "https://www.huntress.com/blog/device-code-phishing-m365-registrations"
+  tweet_published_at: "2026-12-03T14:14:50Z"
+  tweet_language: "en"
+  tweet_views: 17484
+  views_checked_at: "2026-12-15"
+  published: true
+
+- date: "2026-12-04"
+  title: "가짜 GitHub MCP 서버를 통한 암호화폐 탈취 악성코드 유포"
+  summary: "Apiiro는 암호화폐 거래 서비스 연동 도구로 위장한 GitHub MCP 서버에서 Beretta 정보 탈취 악성코드를 발견했다. 악성코드는 에이전트가 도구 호출을 승인받기 전인 서버 시작 단계에서 실행되며, 브라우저 세션과 지갑 정보를 노렸다. 조사에서는 송금 과정에서 암호화폐 지갑 주소를 바꾸는 기능도 확인돼, 해당 서버를 실행한 환경은 계정과 지갑의 노출 여부를 점검할 필요가 있다."
+  tags: ["AI Agent", "Research"]
+  url: "https://x.com/TheHackersNews/status/2128539157706523113"
+  source_url: "https://apiiro.com/blog/malicious-mcp-servers-miou"
+  tweet_published_at: "2026-12-03T17:17:36Z"
+  tweet_language: "en"
+  tweet_views: 53145
+  views_checked_at: "2026-12-15"
+  published: true
+
+- date: "2026-12-05"
+  title: "Azure API Management Classic 권한 검증 취약점의 실제 악용"
+  summary: "Microsoft는 Azure API Management Classic에서 인증되지 않은 공격자가 비밀정보 관리 등 관리자 작업을 수행할 수 있는 취약점(CVE-2026-139934)의 악용을 확인했다. 플랫폼 수정은 11월 19일 완료됐으며, 노출 대상은 Azure Service Health 공지에서 확인할 수 있다. Microsoft는 노출된 인스턴스에 저장된 자격증명과 연결된 Azure Key Vault 비밀정보를 교체하고 관련 서비스에서 비정상 활동을 조사할 것을 권고했다."
+  tags: ["Web Security", "Vulnerability"]
+  url: "https://x.com/The_Cyber_News/status/2129108576644014422"
+  source_url: "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934-1"
+  tweet_published_at: "2026-12-05T07:00:16Z"
+  tweet_language: "en"
+  tweet_views: 30420
+  views_checked_at: "2026-12-15"
+  published: true
+
+- date: "2026-12-06"
+  title: "GL.iNet GoodCloud 침해 경위와 고객 장비 조사 연결 공개"
+  summary: "GL.iNet은 11월 20일 GoodCloud의 권한 설정 오류를 통해 일부 라우터와 KVM 장비에 무단 명령이 전달된 경로를 확인하고 차단했다. 12월 4일 갱신한 공지에서는 장비 로그에 남은 일부 리버스 셸 연결이 회사의 조사와 복구 작업에서 발생했다고 설명했다. 일부 장비에서는 악성코드도 발견됐으며, 회사는 영향이 의심되는 장비에 공식 펌웨어 재설치와 자격증명 변경을 안내했다."
+  tags: ["Network", "Research"]
+  url: "https://x.com/BleepinComputer/status/2129230871664148735"
+  source_url: "https://www.gl-inet.com/en-us/blogs/blog/goodcloud-security-incident-timeline-and-update-2026-12-04"
+  tweet_published_at: "2026-12-05T15:06:13Z"
+  tweet_language: "en"
+  tweet_views: 52711
+  views_checked_at: "2026-12-15"
+  published: true
+
+- date: "2026-12-07"
+  title: "TeamViewer 클라이언트 원격 코드 실행 취약점과 신규 연결 제한"
+  summary: "TeamViewer는 네트워크를 통해 영향받는 장비에서 코드가 실행될 수 있는 취약점 연쇄(CVE-2026-125690)를 수정했다. 심각도는 CVSS 10.0이며, 공지 시점에 실제 악용 정황은 확인되지 않았다. 회사는 예방 조치로 영향 버전에 대한 새 상대방의 연결을 제한하고, 지원 플랫폼별 수정 버전으로 즉시 업데이트하도록 안내했다."
+  tags: ["Network", "Vulnerability"]
+  url: "https://x.com/TheHackersNews/status/2129923347253518435"
+  source_url: "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/"
+  tweet_published_at: "2026-12-07T12:57:52Z"
+  tweet_language: "en"
+  tweet_views: 61507
+  views_checked_at: "2026-12-15"
+  published: true
+
+- date: "2026-12-08"
+  title: "사무실 멀티탭에 숨겨진 Wi-Fi 녹음 장치 발견"
+  summary: "OffSeq는 한 사무실의 멀티탭에서 약 10개월 동안 사내 Wi-Fi를 사용한 카메라 기판을 발견했다. 렌즈는 안쪽을 향했지만 마이크는 작동했고, 메모리 카드에는 고객 정보와 업무 대화가 포함된 녹음이 남아 있었다. 기기 기록을 통해 원격 청취가 가능했던 상태임을 확인했으나, 실제로 누군가 원격에서 들었는지는 확인되지 않았다."
+  tags: ["Network", "Privacy"]
+  url: "https://x.com/IntCyberDigest/status/2130266138214908219"
+  source_url: "https://offseq.com/en/research/power-strip-that-listened/"
+  tweet_published_at: "2026-12-08T11:40:00Z"
+  tweet_language: "en"
+  tweet_views: 68446
+  views_checked_at: "2026-12-15"
+  published: true
+
+- date: "2026-12-09"
+  title: "GNU C 라이브러리 glibc의 로컬 권한 상승 취약점"
+  summary: "Ubuntu는 GNU C 라이브러리의 환경 변수 처리 문제로 권한을 높여 실행되는 프로그램의 보안 제한이 약화될 수 있는 취약점(CVE-2026-136270)을 공개했다. 영향받는 시스템에서 이미 로컬 접근 권한을 가진 사용자가 더 높은 권한을 얻을 수 있다. Ubuntu는 배포판 버전별 수정 패키지를 배포했다."
+  tags: ["C", "Vulnerability"]
+  url: "https://x.com/TheHackersNews/status/2130677913846788350"
+  source_url: "https://ubuntu.com/security/CVE-2026-136270"
+  tweet_published_at: "2026-12-09T14:56:15Z"
+  tweet_language: "en"
+  tweet_views: 71118
+  views_checked_at: "2026-12-15"
+  published: true
+
+- date: "2026-12-10"
+  title: "FortiManager 관리 인터페이스 인증 우회 취약점의 실제 악용"
+  summary: "Fortinet은 FortiManager와 FortiAnalyzer의 관리 인터페이스에 인증을 우회해 관리 명령이나 코드를 실행할 수 있는 취약점(CVE-2026-147577)이 있다고 밝혔다. 공지에서 실제 악용이 확인된 제품은 FortiManager이며, FortiAnalyzer도 취약점 영향 범위에 포함된다. 관리자는 제품별 수정 버전을 적용하고 관리 인터페이스의 접근 범위를 점검할 필요가 있다."
+  tags: ["Network", "Vulnerability"]
+  url: "https://x.com/The_Cyber_News/status/2130970341321445653"
+  source_url: "https://www.cyber.gc.ca/en/alerts-advisories/fortinet-security-advisory-av26-1256"
+  tweet_published_at: "2026-12-10T10:18:15Z"
+  tweet_language: "en"
+  tweet_views: 80443
+  views_checked_at: "2026-12-15"
+  published: true
+
+- date: "2026-12-11"
+  title: "GitHub 공급망 침해 후속 조사에서 확인된 기업 고객 정보 노출"
+  summary: "GitHub는 5월에 악성 VS Code 확장 업데이트를 통해 직원의 OAuth 토큰이 탈취된 사건의 후속 조사 결과를 공개했다. 공격자가 복사한 내부 저장소는 약 4,300개였으며, 일부 저장소에 고객사 연락처와 운영·관리 정보가 포함돼 있었다. GitHub는 고객이 호스팅한 저장소에 대한 무단 접근 증거는 발견되지 않았다고 밝혔고, 영향받은 기업 고객에게 직접 통지했다."
+  tags: ["Privacy", "Research"]
+  url: "https://x.com/TheHackersNews/status/2131359715087323499"
+  source_url: "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/"
+  tweet_published_at: "2026-12-11T12:05:29Z"
+  tweet_language: "en"
+  tweet_views: 357761
+  views_checked_at: "2026-12-15"
+  published: true
+
+- date: "2026-12-12"
+  title: "HashiCorp HCP Terraform 무단 접근과 서비스 중단"
+  summary: "HashiCorp는 12월 9일 HCP Terraform 환경에서 무단 접근을 확인해 서비스를 중단했고, 11일에는 영향을 받은 일부 고객에게 직접 통지했다고 밝혔다. 이 무단 접근의 영향 범위에는 자체 호스팅 Terraform이나 Vault가 포함되지 않았다. 15일 후속 공지에서 서비스 복구를 발표했으며, 고객이 작업 재개 시점을 결정할 수 있도록 자동 적용을 꺼 둔 상태라고 안내했다."
+  tags: ["Security Policy", "Research"]
+  url: "https://x.com/TheHackersNews/status/2131705462735442108"
+  source_url: "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-15-2026/78844"
+  tweet_published_at: "2026-12-12T10:59:22Z"
+  tweet_language: "en"
+  tweet_views: 34823
+  views_checked_at: "2026-12-15"
+  published: true
+
+- date: "2026-12-13"
+  title: "NemesIIS 악용에 따른 미국 정부 서버 81대 침해 조사"
+  summary: "Infrawatch는 공격자 측 로그를 분석해 12월 9~10일 13시간 이내에 미국 정부 서버 81대에 웹셸이 설치된 것으로 파악했다. 공격은 Microsoft ASP.NET 취약점 NemesIIS(CVE-2026-142748)의 패치 공개 후 발생했으며, 연구진은 로그를 근거로 AI 기반 공격 도구가 사용됐다고 분석했다. 서버 수는 연구진이 확보한 기록에 근거한 집계다."
+  tags: ["Vulnerability", "Research"]
+  url: "https://x.com/IntCyberDigest/status/2131950990559441134"
+  source_url: "https://infrawatch.com/blog/artex-us-government-servers-nemesiis"
+  tweet_published_at: "2026-12-13T03:15:00Z"
+  tweet_language: "en"
+  tweet_views: 117560
+  views_checked_at: "2026-12-15"
+  published: true
+
+- date: "2026-12-14"
+  title: "피싱으로 인한 호주 퀸즐랜드 법무부 문서 무단 접근"
+  summary: "퀸즐랜드 정부는 12월 9일 피싱 공격으로 법무부의 문서 관리 시스템에 무단 접근이 발생했다고 밝혔다. 정부가 처음 발표한 접근 문서 수는 약 1만 1,300건이며, 개인정보가 포함된 자료를 우선 검토하고 있다. 14일 갱신 공지에서는 집계에 중복 문서가 발견돼 건수를 다시 확인 중이라고 설명했다."
+  tags: ["Privacy", "Security Policy"]
+  url: "https://x.com/IntCyberDigest/status/2132147283005202616"
+  source_url: "https://www.cdsb.qld.gov.au/news/cyber-response"
+  tweet_published_at: "2026-12-13T16:15:00Z"
+  tweet_language: "en"
+  tweet_views: 42910
+  views_checked_at: "2026-12-15"
+  published: true
+
+- date: "2026-12-15"
+  title: "국제 공조 수사를 통한 Akira 랜섬웨어 인프라 차단"
+  summary: "미국 법무부는 12월 14일 국제 공조 수사에서 Akira 랜섬웨어 운영에 쓰인 서버와 도메인 300개 이상을 압수하거나 차단했다고 발표했다. 수사기관은 루마니아에서 용의자 1명을 체포했고, 미국은 몸값으로 지급된 암호화폐 약 300만 달러를 압수했다. 미국 법무부는 Akira와 연관된 미국 내 공격이 최소 1,830건으로 파악됐다고 밝혔다."
+  tags: ["Security Policy", "Research"]
+  url: "https://x.com/TheHackersNews/status/2132519767697408493"
+  source_url: "https://www.justice.gov/opa/pr/us-and-foreign-partners-disrupt-one-worlds-largest-ransomware-networks"
+  tweet_published_at: "2026-12-14T16:55:07Z"
+  tweet_language: "en"
+  tweet_views: 18897
+  views_checked_at: "2026-12-15"
+  published: true
