@@ -1,7 +1,7 @@
 ---
 title: "Qwen3.5 기반 인증 로그 포렌식 에이전트의 RRSI 하네스 개선 실험"
 date: 2026-12-15 00:01:00 +0900
-category_slug: research-conference
+category_slug: technical-writing
 description: "Qwen3.5의 합성 인증 로그 분석 실패 원인 진단과 도구 호출 개선, RRSI 적용 전후 해결률·토큰·실행 시간 비교"
 tags: ["AI Security", "AI Agent", "LLM", "Research"]
 sample: false
