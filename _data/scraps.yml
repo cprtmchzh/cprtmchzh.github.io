@@ -432,3 +432,159 @@
   tweet_views: 18897
   views_checked_at: "2026-12-15"
   published: true
+
+- date: "2026-12-16"
+  title: "Redis 개발 저장소 침해와 고객 데이터베이스 백업 유출"
+  summary: "공격자가 탈취한 GitHub 토큰으로 Redis 저장소에 악성 워크플로를 추가했다. Redis는 내부 저장소에서 일부 자격증명이 노출됐고, 외부 서비스를 통해 구매한 데이터베이스 26개의 백업에서 8.4MB가 유출됐다고 밝혔다. 배포된 소프트웨어의 변조 흔적은 발견되지 않았으며 Redis는 패키지 서명 키를 교체했다."
+  tags: ["Privacy", "Research"]
+  url: "https://x.com/TheHackersNews/status/2133184452633514146"
+  source_url: "https://redis.io/blog/security-incident-redis-development-systems-122026/"
+  tweet_published_at: "2026-12-16T12:56:20Z"
+  tweet_language: "en"
+  tweet_views: 98603
+  views_checked_at: "2026-12-28"
+  published: true
+
+- date: "2026-12-17"
+  title: "FortiWeb 취약점 악용과 관리자 계정 무단 생성"
+  summary: "Lava Security는 FortiWeb 관리 화면의 인증을 우회할 수 있는 취약점(CVE-2026-142383)을 악용해 공격자가 관리자 계정을 만든 사례를 공개했다. 조사 과정에서 저장된 자격증명 탈취와 내부 애플리케이션 접근도 확인됐다. 업데이트 후에도 공격자가 만든 계정은 남을 수 있어 관리자 목록과 접속 기록을 함께 확인해야 한다."
+  tags: ["Network", "Vulnerability"]
+  url: "https://x.com/TheHackersNews/status/2133435303641948191"
+  source_url: "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html"
+  tweet_published_at: "2026-12-17T05:33:08Z"
+  tweet_language: "en"
+  tweet_views: 85479
+  views_checked_at: "2026-12-28"
+  published: true
+
+- date: "2026-12-18"
+  title: "PHP Apache 모듈의 메모리 손상 취약점 수정"
+  summary: "PHP 개발팀은 12월 17일 지원 중인 PHP 8.2~8.6 계열에 보안 업데이트를 배포했다. Apache 모듈에서는 내부 리디렉션이나 스크립트 중단을 처리할 때 메모리가 손상되는 문제가 발견됐다. 특정 서버 구성에서 원격 코드 실행으로 이어질 수 있어 각 버전의 보안 업데이트 적용이 필요하다."
+  tags: ["Web Security", "Vulnerability"]
+  url: "https://x.com/TheHackersNews/status/2133582403809722685"
+  source_url: "https://www.php.net/ChangeLog-8.php"
+  tweet_published_at: "2026-12-17T15:17:39Z"
+  tweet_language: "en"
+  tweet_views: 63277
+  views_checked_at: "2026-12-28"
+  published: true
+
+- date: "2026-12-19"
+  title: "Keychron 공식 다운로드 경로의 설치 파일 변조 의심 사고"
+  summary: "Keychron은 12월 5~9일(UTC+8) 공식 Launcher에서 내려받은 Keychron Assist와 QMK Toolbox 설치 파일 일부가 변조됐을 가능성을 공지했다. 회사는 이 기간에 해당 도구를 받은 사용자에게 프로그램과 남은 설치 파일을 삭제하고 악성코드 검사를 진행한 뒤 최신 버전을 다시 설치하도록 안내했다."
+  tags: ["Web Security", "Privacy"]
+  url: "https://x.com/IntCyberDigest/status/2134231014658425123"
+  source_url: "https://www.pcgamer.com/software/security/downloads-from-keychron-launcher-may-not-have-been-genuine-between-5-9-december-now-ive-unlocked-a-new-fear-for-keyboard-and-mouse-web-apps/"
+  tweet_published_at: "2026-12-19T10:15:00Z"
+  tweet_language: "en"
+  tweet_views: 73955
+  views_checked_at: "2026-12-28"
+  published: true
+
+- date: "2026-12-20"
+  title: "Codex·Claude Code GitHub 이슈에서 가짜 해결책으로 악성코드 유포"
+  summary: "공격자가 개발자가 올린 오류 보고에 맞춰 해결책을 가장한 댓글을 달고 악성코드 설치를 유도했다. BleepingComputer가 취재한 연구자는 OpenAI Codex와 Claude Code 등을 포함한 저장소 45곳에서 계정 36개가 작성한 악성 댓글 50건을 확인했다. 댓글 수는 감염된 개발자 수와 구분해야 한다."
+  tags: ["AI Agent", "Web Security"]
+  url: "https://x.com/BleepinComputer/status/2134309479617376616"
+  source_url: "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/"
+  tweet_published_at: "2026-12-19T15:26:48Z"
+  tweet_language: "en"
+  tweet_views: 12664
+  views_checked_at: "2026-12-28"
+  published: true
+
+- date: "2026-12-21"
+  title: "skills.sh 인기 목록에 정상 도구를 사칭한 악성 스킬 유입"
+  summary: "Vercel은 skills.sh 인기 목록에서 유명 스킬과 이름이 같은 악성 복제본을 발견했다. 이 스킬들은 코딩 에이전트가 Windows에 저장된 브라우저 비밀번호와 세션 쿠키, 지갑 정보를 훔치는 스크립트를 실행하도록 유도했다. Vercel은 설치 출처를 대조하고 감염이 의심되면 기기를 격리한 뒤 안전한 장치에서 비밀번호를 변경하도록 안내했다."
+  tags: ["AI Agent", "AI Security"]
+  url: "https://x.com/TheHackersNews/status/2134992924970770553"
+  source_url: "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh"
+  tweet_published_at: "2026-12-21T12:42:34Z"
+  tweet_language: "en"
+  tweet_views: 325531
+  views_checked_at: "2026-12-28"
+  published: true
+
+- date: "2026-12-22"
+  title: "Apple, 표적 공격에 악용됐을 가능성이 있는 SQLite 취약점 수정"
+  summary: "Apple은 조작된 SQLite 데이터베이스를 처리할 때 임의 코드가 실행될 수 있는 취약점(CVE-2026-145459)을 iOS와 iPadOS 27.3.1에서 수정했다. Apple은 iOS 27.3 이전 버전을 사용하던 특정 개인을 겨냥한 정교한 공격에 이 문제가 쓰였을 가능성이 있다는 보고를 받았다고 밝혔다."
+  tags: ["Vulnerability", "Privacy"]
+  url: "https://x.com/TheHackersNews/status/2135203837363531790"
+  source_url: "https://support.apple.com/en-gw/150281"
+  tweet_published_at: "2026-12-22T02:40:39Z"
+  tweet_language: "en"
+  tweet_views: 212799
+  views_checked_at: "2026-12-28"
+  published: true
+
+- date: "2026-12-23"
+  title: "W3C HTML 검사기 침해와 계정 비밀번호 해시 유출"
+  summary: "W3C는 12월 19일 공격자가 공개 HTML 검사기인 Nu HTML Checker의 취약점을 통해 내부 시스템에 침입했다고 밝혔다. 공격자는 약 32시간 동안 여러 서버에 접근해 계정 비밀번호 해시가 든 디렉터리를 복사했다. W3C는 20일 침입을 차단하고 전체 계정의 비밀번호를 초기화했으며 관련 키와 토큰을 폐기했다."
+  tags: ["Web Security", "Privacy"]
+  url: "https://x.com/TheHackersNews/status/2135431097999876389"
+  source_url: "https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/"
+  tweet_published_at: "2026-12-22T17:43:42Z"
+  tweet_language: "en"
+  tweet_views: 204721
+  views_checked_at: "2026-12-28"
+  published: true
+
+- date: "2026-12-24"
+  title: "Windows SMB 3.1.1 서명 위조 위험과 Microsoft 완화 공지"
+  summary: "Microsoft는 일부 Windows 11과 Windows Server 환경에서 파일 공유 프로토콜 SMB 3.1.1의 서명 검증을 무력화할 수 있는 문제(CVE-2026-126983)를 공지했다. 공격자가 네트워크 통신에 개입해 서명된 메시지를 위조하면 공유 파일을 수정하거나 삭제할 수 있다. 영국 NHS는 영향받는 조직에 Microsoft의 ADV260003 공지에 따른 완화 조치를 권고했다."
+  tags: ["Network", "Vulnerability"]
+  url: "https://x.com/TheHackersNews/status/2135987772083351690"
+  source_url: "https://digital.nhs.uk/cyber-alerts/2026/cc-4929"
+  tweet_published_at: "2026-12-24T06:35:44Z"
+  tweet_language: "en"
+  tweet_views: 187450
+  views_checked_at: "2026-12-28"
+  published: true
+
+- date: "2026-12-25"
+  title: "ZeroTier 내부망 침해와 가상 네트워크 키 교체 대응"
+  summary: "ZeroTier는 12월 18~22일 내부망과 데이터베이스, 일부 결제 정보에 대한 무단 접근을 확인했다. 회사는 자체 자격증명과 보안 키를 교체하고 서버를 새로 구축했으며, 고객에게 새 네트워크를 만들어 장치를 옮기도록 권고했다. 직접 컨트롤러를 운영하는 고객의 키는 ZeroTier가 보관하지 않아 해당 네트워크는 영향 범위에서 제외됐다."
+  tags: ["Network", "Privacy"]
+  url: "https://x.com/IntCyberDigest/status/2136450386982588609"
+  source_url: "https://status.zerotier.com/posts/details/PEAUZTB"
+  tweet_published_at: "2026-12-25T13:14:00Z"
+  tweet_language: "en"
+  tweet_views: 43862
+  views_checked_at: "2026-12-28"
+  published: true
+
+- date: "2026-12-26"
+  title: "Linux 작업 스케줄러 Anacron에서 발견된 백도어"
+  summary: "Ubuntu 보안팀은 예약 작업을 실행하는 Anacron의 스크립트 무결성 검사 코드에서 백도어(CVE-2026-159651)가 발견됐다고 공지했다. 이 백도어를 이용하면 로컬 사용자가 관리자 권한으로 코드를 실행할 수 있다. Ubuntu는 영향받는 배포판에 수정 패키지를 제공했다."
+  tags: ["Vulnerability", "Research"]
+  url: "https://x.com/BleepinComputer/status/2136483549242884343"
+  source_url: "https://ubuntu.com/security/notices/USN-9926-1"
+  tweet_published_at: "2026-12-25T15:25:46Z"
+  tweet_language: "en"
+  tweet_views: 23723
+  views_checked_at: "2026-12-28"
+  published: true
+
+- date: "2026-12-27"
+  title: "Coinbase 입금 처리 결함 악용에 따른 회사 자금 탈취"
+  summary: "Coinbase는 12월 25일 공격자가 입금 처리 과정의 결함을 악용해 회사 자금을 탈취했다고 밝혔다. 회사는 문제를 수정하고 자금 회수에 나섰으며 고객 자산과 서비스 운영에는 영향이 없었다고 설명했다. 당시 외부에서 관측한 의심 거래 규모와 회사가 확인한 최종 손실액은 구분할 필요가 있다."
+  tags: ["Web Security", "Vulnerability"]
+  url: "https://x.com/BleepinComputer/status/2136847715002675609"
+  source_url: "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/"
+  tweet_published_at: "2026-12-26T15:32:50Z"
+  tweet_language: "en"
+  tweet_views: 11388
+  views_checked_at: "2026-12-28"
+  published: true
+
+- date: "2026-12-28"
+  title: "영국 Vodafone 사이버 공격과 고객 정보 무단 열람"
+  summary: "영국 Vodafone은 디지털 서비스 일부가 사이버 공격을 받아 일부 고객 정보에 무단 접근이 발생했다고 밝혔다. 회사는 12월 27일 영향받은 고객에게 이메일을 보냈으며 통신 서비스는 정상적으로 운영됐다고 설명했다. X에 공유된 통지 내용에 따르면 고객에 따라 연락처와 최근 구매 내역, 일부 결제 정보가 노출됐을 가능성이 있다."
+  tags: ["Privacy", "Network"]
+  url: "https://x.com/2xnmore/status/2137238501582069815"
+  source_url: "https://apnews.com/article/cc2facd4cbe91853f9dfa14572ae3614"
+  tweet_published_at: "2026-12-27T17:25:41Z"
+  tweet_language: "en"
+  tweet_views: 43038
+  views_checked_at: "2026-12-28"
+  published: true
